@@ -1,0 +1,97 @@
+name: ClawSET CI
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  node-tests:
+    name: Node.js 24 & PostgreSQL 19 Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:19
+        env:
+          POSTGRES_USER: clawset_ci
+          POSTGRES_PASSWORD: clawset_ci_password
+          POSTGRES_DB: clawset_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U clawset_ci -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      PORT: '3000'
+      NODE_ENV: test
+      DATABASE_URL: postgresql://clawset_ci:clawset_ci_password@127.0.0.1:5432/clawset_ci
+      CORS_ORIGIN: http://localhost:3000,http://127.0.0.1:3000
+      SESSION_SECRET: ci_only_ephemeral_session_secret_clawset_tests_32chars_min
+      STORAGE_DRIVER: local
+      STORAGE_LOCAL_PATH: ./private_storage
+      AI_VISION_PROVIDER: disabled
+      AI_VISION_PROVIDER_API_KEY: ''
+      EXTERNAL_PRODUCTS_PROVIDER: disabled
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Verify database migrations on clean CI database
+        working-directory: backend
+        run: node ./node_modules/node-pg-migrate/bin/node-pg-migrate.js up -m migrations -t pgmigrations -d DATABASE_URL
+
+      - name: Run Node.js test suite (EXTERNAL_PRODUCTS_PROVIDER=disabled)
+        working-directory: backend
+        env:
+          EXTERNAL_PRODUCTS_PROVIDER: disabled
+        run: npm test
+
+      - name: Run Node.js test suite (EXTERNAL_PRODUCTS_PROVIDER=local_catalog)
+        working-directory: backend
+        env:
+          EXTERNAL_PRODUCTS_PROVIDER: local_catalog
+        run: npm test
+
+  python-tests:
+    name: Python 3.13 Fuzzy Engine Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Run Python test suite
+        run: python -m unittest discover -s python/experiments -p "test_*.py" -v
