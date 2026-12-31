@@ -7,6 +7,7 @@ const env = require('./config/env');
 const { pool: defaultPool } = require('./config/database');
 const { createCorsMiddleware } = require('./config/cors');
 const { createSessionMiddleware } = require('./config/session');
+const { createGlobalApiRateLimiter } = require('./middlewares/rateLimit');
 const { createRoutes } = require('./routes');
 const notFound = require('./middlewares/notFound');
 const errorHandler = require('./middlewares/errorHandler');
@@ -55,7 +56,20 @@ function createApp(options = {}) {
   });
   app.use(sessionMiddleware);
 
-  // 6. Rutas oficiales de la API REST (/api/v1)
+  // 6. Rate limiter global moderado sobre /api/v1 (omite /health; independiente de limitadores específicos)
+  const apiGlobalMax =
+    rateLimitConfig.apiGlobalMax !== undefined
+      ? rateLimitConfig.apiGlobalMax
+      : envConfig.apiRateLimitMax;
+  app.use(
+    '/api/v1',
+    createGlobalApiRateLimiter({
+      ...rateLimitConfig,
+      apiGlobalMax,
+    })
+  );
+
+  // 6b. Rutas oficiales de la API REST (/api/v1)
   app.use(
     '/api/v1',
     createRoutes({

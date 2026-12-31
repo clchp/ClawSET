@@ -25,6 +25,7 @@ const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
 
 const DEFAULT_RATE_LIMIT_CONFIG = Object.freeze({
   windowMs: FIFTEEN_MINUTES_MS,
+  apiGlobalMax: 300,
   loginIpMax: 15,
   loginEmailMax: 10,
   registerIpMax: 10,
@@ -123,8 +124,28 @@ function createVisionRateLimiters(overrides = {}) {
   ];
 }
 
+function createGlobalApiRateLimiter(overrides = {}) {
+  const cfg = { ...DEFAULT_RATE_LIMIT_CONFIG, ...overrides };
+  const max = cfg.apiGlobalMax;
+
+  if (!Number.isFinite(max) || max <= 0) {
+    return (req, res, next) => next();
+  }
+
+  return rateLimit({
+    windowMs: cfg.windowMs,
+    limit: max,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    skip: (req) => req.path === '/health',
+    keyGenerator: (req) => `api-global:${ipKeyGenerator(req.ip || '')}`,
+    handler: createRateLimitHandler(),
+  });
+}
+
 module.exports = {
   DEFAULT_RATE_LIMIT_CONFIG,
+  createGlobalApiRateLimiter,
   createAuthRateLimiters,
   createUploadRateLimiters,
   createStylistRateLimiters,

@@ -154,6 +154,20 @@ function createWardrobeService({
     // ── Archivos temporales ─────────────────────────────────────────────────
 
     async uploadTemporaryGarmentImage(userId, rawBuffer) {
+      const maxPendingUploads = envConfig.maxPendingTempUploadsPerUser || 0;
+      if (
+        maxPendingUploads > 0 &&
+        typeof wardrobeRepository.countActivePendingTemporaryUploads === 'function'
+      ) {
+        const pendingCount = await wardrobeRepository.countActivePendingTemporaryUploads(userId);
+        if (pendingCount >= maxPendingUploads) {
+          throw AppError.domainValidationError(
+            [],
+            'Has alcanzado el límite de cargas temporales pendientes. Guarda tus prendas o espera a que expiren antes de subir más.'
+          );
+        }
+      }
+
       const saved = await storageService.processAndSaveImage(rawBuffer);
       const expiresAt = new Date(Date.now() + envConfig.tempUploadTtlMinutes * 60 * 1000);
 
@@ -292,10 +306,22 @@ function createWardrobeService({
     // ── Prendas ─────────────────────────────────────────────────────────────
 
     async createGarment(userId, payload) {
+      const maxGarments = envConfig.maxGarmentsPerUser || 0;
       const created = await wardrobeRepository.createGarmentWithUploadTransaction({
         userId,
         uploadId: payload.uploadId,
         garmentData: payload,
+        onValidateGarmentQuota:
+          maxGarments > 0
+            ? (activeCount) => {
+                if (activeCount >= maxGarments) {
+                  throw AppError.domainValidationError(
+                    [],
+                    `Has alcanzado el límite máximo de ${maxGarments} prendas activas permitidas en tu cuenta.`
+                  );
+                }
+              }
+            : undefined,
         onValidateCategory(category) {
           if (!category) {
             throw AppError.categoryNotFound();

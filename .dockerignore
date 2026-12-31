@@ -1,0 +1,45 @@
+# Control de versiones y CI
+.git
+.github
+.gitignore
+
+# Documentación y scripts experimentales fuera de runtime
+docs
+python
+README.md
+**/*.md
+logo.jpg
+
+# Variables de entorno y secretos (nunca incluir en la imagen)
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Dependencias locales y almacenamiento privado local
+node_modules
+**/node_modules
+private_storage
+**/private_storage
+uploads
+**/uploads
+tmp
+temp
+
+# Pruebas automatizadas
+backend/tests
+
+# Logs, certificados, claves y bases locales
+*.log
+npm-debug.log*
+*.pem
+*.key
+*.sqlite
+*.db
+*.dump
+
+# Editores y sistema operativo
+.vscode
+.idea
+.DS_Store
+Thumbs.db

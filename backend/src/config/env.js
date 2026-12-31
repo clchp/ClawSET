@@ -12,18 +12,34 @@ dotenv.config({
 });
 
 const ALLOWED_NODE_ENVS = new Set(['development', 'test', 'production']);
-const ALLOWED_STORAGE_DRIVERS = new Set(['local']);
+const ALLOWED_DATABASE_SSL_MODES = new Set(['auto', 'require', 'verify-full', 'disable']);
+const ALLOWED_STORAGE_DRIVERS = new Set(['local', 's3']);
 const ALLOWED_VISION_PROVIDERS = new Set(['disabled', 'gemini']);
 const ALLOWED_EXTERNAL_PRODUCTS_PROVIDERS = new Set(['disabled', 'local_catalog']);
+const DEFAULT_DATABASE_SSL = 'auto';
 const DEFAULT_SESSION_TTL_HOURS = 24;
 const MAX_SESSION_TTL_HOURS = 720;
 const MIN_SESSION_SECRET_LENGTH = 32;
 const DEFAULT_SESSION_COOKIE_NAME = 'clawset.sid';
 const DEFAULT_STORAGE_DRIVER = 'local';
 const DEFAULT_STORAGE_LOCAL_PATH = './private_storage';
+const DEFAULT_S3_REGION = 'auto';
 const DEFAULT_MAX_IMAGE_SIZE_BYTES = 5242880; // 5 MB (coincide con CHECK de PostgreSQL)
 const DEFAULT_TEMP_UPLOAD_TTL_MINUTES = 60;
 const MAX_TEMP_UPLOAD_TTL_MINUTES = 1440;
+const DEFAULT_TEMP_UPLOAD_CLEANUP_INTERVAL_MINUTES = 60;
+const MIN_TEMP_UPLOAD_CLEANUP_INTERVAL_MINUTES = 5;
+const MAX_TEMP_UPLOAD_CLEANUP_INTERVAL_MINUTES = 1440;
+const DEFAULT_API_RATE_LIMIT_MAX = 300;
+const MIN_API_RATE_LIMIT_MAX = 30;
+const MAX_API_RATE_LIMIT_MAX = 10000;
+const DEFAULT_MAX_GARMENTS_PER_USER = 150;
+const MAX_GARMENTS_PER_USER_LIMIT = 10000;
+const DEFAULT_MAX_PENDING_TEMP_UPLOADS_PER_USER = 20;
+const MAX_PENDING_TEMP_UPLOADS_PER_USER_LIMIT = 500;
+const S3_BUCKET_REGEX = /^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/;
+const S3_REGION_REGEX = /^[a-z0-9-]+$/i;
+const LOCAL_DB_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
 const DEFAULT_VISION_PROVIDER = 'disabled';
 const DEFAULT_VISION_MODEL = 'gemini-3.8-flash';
 const DEFAULT_VISION_TIMEOUT_MS = 15000;
@@ -248,6 +264,205 @@ function parseTempUploadTtlMinutes(rawTtl, errors) {
       `TEMP_UPLOAD_TTL_MINUTES debe ser un entero positivo entre 1 y ${MAX_TEMP_UPLOAD_TTL_MINUTES}.`
     );
     return DEFAULT_TEMP_UPLOAD_TTL_MINUTES;
+  }
+
+  return parsed;
+}
+
+function parseDatabaseSslMode(rawSsl, { databaseUrl, isProduction }, errors) {
+  const mode =
+    rawSsl === undefined || rawSsl === null || String(rawSsl).trim() === ''
+      ? DEFAULT_DATABASE_SSL
+      : String(rawSsl).trim().toLowerCase();
+
+  if (!ALLOWED_DATABASE_SSL_MODES.has(mode)) {
+    errors.push(
+      `DATABASE_SSL debe ser uno de: ${Array.from(ALLOWED_DATABASE_SSL_MODES).join(', ')}.`
+    );
+    return DEFAULT_DATABASE_SSL;
+  }
+
+  if (isValidPostgresUrl(databaseUrl)) {
+    try {
+      const parsed = new URL(databaseUrl);
+      const host = parsed.hostname.toLowerCase();
+      const isRemoteHost = !LOCAL_DB_HOSTS.has(host);
+      const querySslMode = String(parsed.searchParams.get('sslmode') || '').trim().toLowerCase();
+      const querySsl = String(parsed.searchParams.get('ssl') || '').trim().toLowerCase();
+      const useLibpqCompat = String(parsed.searchParams.get('uselibpqcompat') || '')
+        .trim()
+        .toLowerCase();
+
+      if (querySslMode === 'no-verify' || querySsl === 'no-verify') {
+        errors.push(
+          'DATABASE_URL no puede usar sslmode=no-verify ni ssl=no-verify porque desactivan la verificación de certificados TLS.'
+        );
+      }
+
+      if (useLibpqCompat === 'true' && querySslMode !== 'verify-full') {
+        errors.push(
+          'DATABASE_URL no puede usar uselibpqcompat=true sin sslmode=verify-full porque debilita la verificación TLS en pg.'
+        );
+      }
+
+      const disablesTlsInUrl =
+        querySslMode === 'disable' || querySsl === '0' || querySsl === 'false';
+
+      if (mode === 'require' || mode === 'verify-full') {
+        if (disablesTlsInUrl) {
+          errors.push(
+            'DATABASE_URL contiene parámetros que desactivan TLS en contradicción con DATABASE_SSL.'
+          );
+        }
+      }
+
+      if (isProduction && isRemoteHost) {
+        if (mode === 'disable') {
+          errors.push(
+            'DATABASE_SSL=disable no está permitido en producción para bases de datos PostgreSQL remotas.'
+          );
+        }
+        if (disablesTlsInUrl) {
+          errors.push(
+            'DATABASE_URL no puede desactivar TLS (sslmode=disable, ssl=0 o ssl=false) en producción para PostgreSQL remoto.'
+          );
+        }
+      }
+    } catch {
+      // DATABASE_URL ya reporta error propio
+    }
+  }
+
+  return mode;
+}
+
+function parseS3StorageConfig(source, { storageDriver, isProduction }, errors) {
+  if (storageDriver !== 's3') {
+    return null;
+  }
+
+  const rawEndpoint = typeof source.S3_ENDPOINT === 'string' ? source.S3_ENDPOINT.trim() : '';
+  let endpoint = '';
+  if (!rawEndpoint) {
+    errors.push('S3_ENDPOINT es obligatoria cuando STORAGE_DRIVER=s3.');
+  } else {
+    try {
+      const parsed = new URL(rawEndpoint);
+      if (parsed.protocol !== 'https:') {
+        errors.push('S3_ENDPOINT debe utilizar el protocolo HTTPS.');
+      } else if (parsed.username || parsed.password) {
+        errors.push('S3_ENDPOINT no debe incluir credenciales incrustadas en la URL.');
+      } else {
+        endpoint = parsed.origin;
+      }
+    } catch {
+      errors.push('S3_ENDPOINT debe ser una URL HTTPS válida.');
+    }
+  }
+
+  const bucket = typeof source.S3_BUCKET === 'string' ? source.S3_BUCKET.trim() : '';
+  if (!S3_BUCKET_REGEX.test(bucket)) {
+    errors.push('S3_BUCKET es obligatoria y debe ser un nombre de bucket S3/R2 válido.');
+  }
+
+  const region =
+    source.S3_REGION === undefined || source.S3_REGION === null || String(source.S3_REGION).trim() === ''
+      ? DEFAULT_S3_REGION
+      : String(source.S3_REGION).trim();
+  if (!S3_REGION_REGEX.test(region)) {
+    errors.push('S3_REGION contiene caracteres inválidos (usa "auto" para Cloudflare R2 o una región válida).');
+  }
+
+  const accessKeyId =
+    typeof source.S3_ACCESS_KEY_ID === 'string' ? source.S3_ACCESS_KEY_ID.trim() : '';
+  if (!accessKeyId) {
+    errors.push('S3_ACCESS_KEY_ID es obligatoria cuando STORAGE_DRIVER=s3.');
+  } else if (isProduction && isPlaceholderApiKey(accessKeyId)) {
+    errors.push('S3_ACCESS_KEY_ID en producción no puede usar un marcador de ejemplo.');
+  }
+
+  const secretAccessKey =
+    typeof source.S3_SECRET_ACCESS_KEY === 'string' ? source.S3_SECRET_ACCESS_KEY.trim() : '';
+  if (!secretAccessKey) {
+    errors.push('S3_SECRET_ACCESS_KEY es obligatoria cuando STORAGE_DRIVER=s3.');
+  } else if (isProduction && isPlaceholderApiKey(secretAccessKey)) {
+    errors.push('S3_SECRET_ACCESS_KEY en producción no puede usar un marcador de ejemplo.');
+  }
+
+  const rawPrefix = typeof source.S3_KEY_PREFIX === 'string' ? source.S3_KEY_PREFIX.trim() : '';
+  let keyPrefix = '';
+  if (rawPrefix) {
+    const normalizedPrefix = rawPrefix.replace(/^\/+|\/+$/g, '');
+    if (normalizedPrefix.includes('..') || !/^[A-Za-z0-9/_-]+$/.test(normalizedPrefix)) {
+      errors.push('S3_KEY_PREFIX contiene caracteres inválidos.');
+    } else {
+      keyPrefix = `${normalizedPrefix}/`;
+    }
+  }
+
+  return Object.freeze({
+    endpoint,
+    bucket,
+    region,
+    accessKeyId,
+    secretAccessKey,
+    keyPrefix,
+  });
+}
+
+function parseCleanupIntervalMinutes(rawInterval, { isTest }, errors) {
+  if (rawInterval === undefined || rawInterval === null || String(rawInterval).trim() === '') {
+    return isTest ? 0 : DEFAULT_TEMP_UPLOAD_CLEANUP_INTERVAL_MINUTES;
+  }
+
+  const parsed = Number(rawInterval);
+  if (parsed === 0) {
+    return 0;
+  }
+
+  if (
+    !Number.isInteger(parsed) ||
+    parsed < MIN_TEMP_UPLOAD_CLEANUP_INTERVAL_MINUTES ||
+    parsed > MAX_TEMP_UPLOAD_CLEANUP_INTERVAL_MINUTES
+  ) {
+    errors.push(
+      `TEMP_UPLOAD_CLEANUP_INTERVAL_MINUTES debe ser 0 (desactivado) o un entero entre ${MIN_TEMP_UPLOAD_CLEANUP_INTERVAL_MINUTES} y ${MAX_TEMP_UPLOAD_CLEANUP_INTERVAL_MINUTES}.`
+    );
+    return DEFAULT_TEMP_UPLOAD_CLEANUP_INTERVAL_MINUTES;
+  }
+
+  return parsed;
+}
+
+function parseApiRateLimitMax(rawMax, errors) {
+  if (rawMax === undefined || rawMax === null || String(rawMax).trim() === '') {
+    return DEFAULT_API_RATE_LIMIT_MAX;
+  }
+
+  const parsed = Number(rawMax);
+  if (parsed === 0) {
+    return 0;
+  }
+
+  if (!Number.isInteger(parsed) || parsed < MIN_API_RATE_LIMIT_MAX || parsed > MAX_API_RATE_LIMIT_MAX) {
+    errors.push(
+      `API_RATE_LIMIT_MAX debe ser 0 (desactivado) o un entero entre ${MIN_API_RATE_LIMIT_MAX} y ${MAX_API_RATE_LIMIT_MAX}.`
+    );
+    return DEFAULT_API_RATE_LIMIT_MAX;
+  }
+
+  return parsed;
+}
+
+function parseNonNegativeIntegerQuota(rawValue, { envName, defaultValue, maxValue }, errors) {
+  if (rawValue === undefined || rawValue === null || String(rawValue).trim() === '') {
+    return defaultValue;
+  }
+
+  const parsed = Number(rawValue);
+  if (!Number.isInteger(parsed) || parsed < 0 || parsed > maxValue) {
+    errors.push(`${envName} debe ser un entero entre 0 (sin límite) y ${maxValue}.`);
+    return defaultValue;
   }
 
   return parsed;
@@ -495,10 +710,44 @@ function loadEnv(source = process.env) {
     errors.push('SESSION_COOKIE_NAME contiene caracteres inválidos.');
   }
 
+  const databaseSsl = parseDatabaseSslMode(
+    source.DATABASE_SSL,
+    { databaseUrl, isProduction },
+    errors
+  );
   const storageDriver = parseStorageDriver(source.STORAGE_DRIVER, errors);
   const storageLocalPath = parseStorageLocalPath(source.STORAGE_LOCAL_PATH, errors);
+  const s3Storage = parseS3StorageConfig(
+    source,
+    { storageDriver, isProduction },
+    errors
+  );
   const maxImageSizeBytes = parseMaxImageSizeBytes(source.MAX_IMAGE_SIZE_BYTES, errors);
   const tempUploadTtlMinutes = parseTempUploadTtlMinutes(source.TEMP_UPLOAD_TTL_MINUTES, errors);
+  const tempUploadCleanupIntervalMinutes = parseCleanupIntervalMinutes(
+    source.TEMP_UPLOAD_CLEANUP_INTERVAL_MINUTES,
+    { isTest },
+    errors
+  );
+  const apiRateLimitMax = parseApiRateLimitMax(source.API_RATE_LIMIT_MAX, errors);
+  const maxGarmentsPerUser = parseNonNegativeIntegerQuota(
+    source.MAX_GARMENTS_PER_USER,
+    {
+      envName: 'MAX_GARMENTS_PER_USER',
+      defaultValue: DEFAULT_MAX_GARMENTS_PER_USER,
+      maxValue: MAX_GARMENTS_PER_USER_LIMIT,
+    },
+    errors
+  );
+  const maxPendingTempUploadsPerUser = parseNonNegativeIntegerQuota(
+    source.MAX_PENDING_TEMP_UPLOADS_PER_USER,
+    {
+      envName: 'MAX_PENDING_TEMP_UPLOADS_PER_USER',
+      defaultValue: DEFAULT_MAX_PENDING_TEMP_UPLOADS_PER_USER,
+      maxValue: MAX_PENDING_TEMP_UPLOADS_PER_USER_LIMIT,
+    },
+    errors
+  );
   const vision = parseVisionConfig(source, { isProduction, isDevelopment }, errors);
   const externalProducts = parseExternalProductsConfig(source, { isProduction }, errors);
 
@@ -513,6 +762,7 @@ function loadEnv(source = process.env) {
     isTest,
     isDevelopment,
     databaseUrl,
+    databaseSsl,
     corsOrigins: Object.freeze(corsOrigins),
     sessionSecret,
     sessionTtlHours,
@@ -520,8 +770,13 @@ function loadEnv(source = process.env) {
     trustProxy,
     storageDriver,
     storageLocalPath,
+    s3Storage,
     maxImageSizeBytes,
     tempUploadTtlMinutes,
+    tempUploadCleanupIntervalMinutes,
+    apiRateLimitMax,
+    maxGarmentsPerUser,
+    maxPendingTempUploadsPerUser,
     vision,
     externalProducts,
   });

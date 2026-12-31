@@ -141,6 +141,30 @@ function createWardrobeRepository(pgPool = defaultPool) {
       return result.rows[0];
     },
 
+    async countActivePendingTemporaryUploads(userId) {
+      const result = await pgPool.query(
+        `SELECT COUNT(*)::int AS total
+         FROM archivos_subidos
+         WHERE usuario_id = $1
+           AND proposito = 'garment_image'
+           AND estado = 'temporary'
+           AND fecha_expiracion > NOW()`,
+        [userId]
+      );
+      return result.rows[0] ? result.rows[0].total : 0;
+    },
+
+    async countActiveGarmentsForUser(userId, queryable = pgPool) {
+      const result = await queryable.query(
+        `SELECT COUNT(*)::int AS total
+         FROM prendas
+         WHERE usuario_id = $1
+           AND estado <> 'deleted'`,
+        [userId]
+      );
+      return result.rows[0] ? result.rows[0].total : 0;
+    },
+
     async findValidTemporaryUploadForUser({ uploadId, userId }) {
       const result = await pgPool.query(
         `SELECT id, usuario_id, storage_key, mime_type, tamano_bytes, estado, fecha_expiracion
@@ -192,10 +216,24 @@ function createWardrobeRepository(pgPool = defaultPool) {
 
     // ── Prendas ─────────────────────────────────────────────────────────────
 
-    async createGarmentWithUploadTransaction({ userId, uploadId, garmentData, onValidateUpload, onValidateCategory, onValidateSubcategory }) {
+    async createGarmentWithUploadTransaction({
+      userId,
+      uploadId,
+      garmentData,
+      onValidateUpload,
+      onValidateCategory,
+      onValidateSubcategory,
+      onValidateGarmentQuota,
+    }) {
       const client = await pgPool.connect();
       try {
         await client.query('BEGIN');
+
+        // 0. Validar cuota opcional de prendas activas por cuenta (si está configurada)
+        if (typeof onValidateGarmentQuota === 'function') {
+          const activeCount = await this.countActiveGarmentsForUser(userId, client);
+          onValidateGarmentQuota(activeCount);
+        }
 
         // 1. Validar categoría fija activa
         const category = await this.findActiveCategoryById(garmentData.categoryId, client);

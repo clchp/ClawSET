@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "src/server.js",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "directories": {
     "test": "tests"
   },
@@ -12,12 +15,14 @@
     "migrate:create": "node-pg-migrate create -m migrations -j js --migration-filename-format index",
     "migrate:up": "node-pg-migrate up --envPath .env -m migrations -t pgmigrations -d DATABASE_URL",
     "migrate:down": "node-pg-migrate down --envPath .env -m migrations -t pgmigrations -d DATABASE_URL",
+    "migrate:prod": "node ./node_modules/node-pg-migrate/bin/node-pg-migrate.js up -m migrations -t pgmigrations -d DATABASE_URL",
     "cleanup:uploads": "node src/shared/storage/cleanupUploads.script.js",
     "test": "node --test tests/*.test.js"
   },
   "keywords": [],
   "type": "commonjs",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1200.0",
     "argon2": "^0.45.3",
     "connect-pg-simple": "^10.0.0",
     "cors": "^2.8.6",
@@ -27,11 +32,9 @@
     "express-session": "^1.19.0",
     "helmet": "^9.0.0",
     "multer": "^2.5.0",
+    "node-pg-migrate": "^9.0.1",
     "pg": "^8.23.1",
     "sharp": "^0.35.6",
     "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "node-pg-migrate": "^9.0.1"
   }
 }

@@ -6,11 +6,32 @@ function sendPrivateImageStream(res, next, { stream, mimeType }) {
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('Content-Disposition', 'inline');
 
+  const onClose = () => {
+    if (!res.writableEnded && typeof stream.destroy === 'function' && !stream.destroyed) {
+      stream.destroy();
+    }
+  };
+
+  const cleanupCloseListener = () => {
+    if (typeof res.off === 'function') {
+      res.off('close', onClose);
+    } else if (typeof res.removeListener === 'function') {
+      res.removeListener('close', onClose);
+    }
+  };
+
+  res.once('close', onClose);
+
+  stream.once('end', cleanupCloseListener);
+
   stream.on('error', (err) => {
+    cleanupCloseListener();
     if (!res.headersSent) {
       return next(err);
     }
-    res.destroy(err);
+    if (!res.destroyed) {
+      res.destroy(err);
+    }
   });
 
   stream.pipe(res);
@@ -77,4 +98,5 @@ function createOutfitsController(outfitsService) {
 
 module.exports = {
   createOutfitsController,
+  sendPrivateImageStream,
 };

@@ -1,9 +1,29 @@
-const env = require("./config/env");
-const { checkDatabaseConnection, closeDatabasePool } = require("./config/database");
-const app = require("./app");
+'use strict';
+
+const env = require('./config/env');
+const { pool, checkDatabaseConnection, closeDatabasePool } = require('./config/database');
+const { createStorageService } = require('./shared/storage/storage.service');
+const {
+  createExpiredUploadsCleanupScheduler,
+} = require('./shared/storage/cleanupExpiredUploads');
+const app = require('./app');
+
+const BIND_HOST = '0.0.0.0';
 
 let server = null;
+let cleanupScheduler = null;
 let isShuttingDown = false;
+
+function stopBackgroundResources() {
+  if (cleanupScheduler) {
+    cleanupScheduler.stop();
+    cleanupScheduler = null;
+  }
+
+  if (app.locals && app.locals.sessionStore && typeof app.locals.sessionStore.close === 'function') {
+    app.locals.sessionStore.close();
+  }
+}
 
 async function shutdown(signal) {
   if (isShuttingDown) {
@@ -11,10 +31,10 @@ async function shutdown(signal) {
   }
   isShuttingDown = true;
 
-  console.log(`\nSeñal ${signal} recibida. Cerrando servidor y pool de PostgreSQL...`);
+  console.log(`[Server] Señal ${signal} recibida. Cerrando servidor y recursos...`);
 
   const forceExitTimer = setTimeout(() => {
-    console.error("Tiempo de espera agotado al cerrar el servidor. Finalizando proceso.");
+    console.error('[Server] Tiempo de espera agotado al cerrar el servidor. Finalizando proceso.');
     process.exit(1);
   }, 10000);
   forceExitTimer.unref();
@@ -24,19 +44,17 @@ async function shutdown(signal) {
       await new Promise((resolve, reject) => {
         server.close((err) => (err ? reject(err) : resolve()));
       });
-      console.log("Servidor HTTP cerrado correctamente.");
+      console.log('[Server] Servidor HTTP cerrado correctamente.');
     }
 
-    if (app.locals && app.locals.sessionStore && typeof app.locals.sessionStore.close === "function") {
-      app.locals.sessionStore.close();
-    }
+    stopBackgroundResources();
 
     await closeDatabasePool();
-    console.log("Pool de PostgreSQL cerrado correctamente.");
+    console.log('[Server] Pool de PostgreSQL cerrado correctamente.');
     clearTimeout(forceExitTimer);
     process.exit(0);
   } catch (err) {
-    console.error("Error durante el cierre ordenado:", err.message);
+    console.error('[Server] Error durante el cierre ordenado:', err.code || err.message);
     clearTimeout(forceExitTimer);
     process.exit(1);
   }
@@ -45,33 +63,50 @@ async function shutdown(signal) {
 async function startServer() {
   try {
     await checkDatabaseConnection();
-    console.log("Conexión a PostgreSQL verificada correctamente.");
+    console.log('[Server] Conexión a PostgreSQL verificada correctamente.');
 
-    server = app.listen(env.port, () => {
-      console.log(`Servidor ClawSET listo en http://localhost:${env.port} (${env.nodeEnv})`);
-    });
-
-    server.on("error", async (err) => {
-      console.error("Error al iniciar el servidor HTTP:", err.code || err.message);
-      try {
-        if (app.locals && app.locals.sessionStore && typeof app.locals.sessionStore.close === "function") {
-      app.locals.sessionStore.close();
+    if (env.tempUploadCleanupIntervalMinutes > 0) {
+      const storageService = createStorageService({ envConfig: env });
+      cleanupScheduler = createExpiredUploadsCleanupScheduler({
+        pool,
+        storageService,
+        intervalMinutes: env.tempUploadCleanupIntervalMinutes,
+      });
+      cleanupScheduler.start();
     }
 
-    await closeDatabasePool();
+    server = app.listen(env.port, BIND_HOST, () => {
+      if (env.isProduction) {
+        console.log(
+          `[Server] ClawSET escuchando en ${BIND_HOST}:${env.port} ` +
+            `(env=${env.nodeEnv}, storage=${env.storageDriver}, ` +
+            `vision=${env.vision.provider}, external=${env.externalProducts.provider})`
+        );
+      } else {
+        console.log(
+          `Servidor ClawSET listo en http://localhost:${env.port} (${env.nodeEnv}, bind=${BIND_HOST})`
+        );
+      }
+    });
+
+    server.on('error', async (err) => {
+      console.error('[Server] Error al iniciar el servidor HTTP:', err.code || err.message);
+      try {
+        stopBackgroundResources();
+        await closeDatabasePool();
       } catch {
         // Ignorar error secundario al cerrar el pool tras fallo de inicio
       }
       process.exit(1);
     });
   } catch (err) {
-    console.error("No se pudo iniciar el servidor debido a un error de conexión con PostgreSQL:", err.code || err.message);
+    console.error(
+      '[Server] No se pudo iniciar el servidor debido a un error de conexión con PostgreSQL:',
+      err.code || err.message
+    );
     try {
-      if (app.locals && app.locals.sessionStore && typeof app.locals.sessionStore.close === "function") {
-      app.locals.sessionStore.close();
-    }
-
-    await closeDatabasePool();
+      stopBackgroundResources();
+      await closeDatabasePool();
     } catch {
       // Ignorar error secundario al cerrar el pool tras fallo de inicio
     }
@@ -79,7 +114,7 @@ async function startServer() {
   }
 }
 
-process.on("SIGINT", () => shutdown("SIGINT"));
-process.on("SIGTERM", () => shutdown("SIGTERM"));
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
 
 startServer();

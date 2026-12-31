@@ -3,6 +3,7 @@
 const crypto = require('node:crypto');
 const env = require('../../config/env');
 const { createLocalStorageDriver } = require('./localStorage.driver');
+const { createS3StorageDriver } = require('./s3Storage.driver');
 const { processImage } = require('./imageProcessor');
 
 function createStorageService(options = {}) {
@@ -11,12 +12,19 @@ function createStorageService(options = {}) {
 
   let driver = options.driver;
   if (!driver) {
-    if (envConfig.storageDriver !== 'local') {
+    if (envConfig.storageDriver === 'local') {
+      driver = createLocalStorageDriver({
+        baseDir: options.baseDir || envConfig.storageLocalPath,
+      });
+    } else if (envConfig.storageDriver === 's3') {
+      driver = createS3StorageDriver({
+        ...(envConfig.s3Storage || {}),
+        ...(options.s3Config || {}),
+        client: options.s3Client || undefined,
+      });
+    } else {
       throw new Error(`Driver de almacenamiento no soportado: ${envConfig.storageDriver}`);
     }
-    driver = createLocalStorageDriver({
-      baseDir: options.baseDir || envConfig.storageLocalPath,
-    });
   }
 
   return {

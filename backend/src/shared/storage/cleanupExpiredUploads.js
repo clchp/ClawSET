@@ -98,6 +98,105 @@ async function cleanupExpiredUploads(options = {}) {
   };
 }
 
+/**
+ * Planificador periódico seguro para limpieza de cargas temporales expiradas.
+ *
+ * - Garantiza un único temporizador activo (evita múltiples timers duplicados).
+ * - Utiliza `timer.unref()` para no impedir el cierre limpio del proceso Node.js.
+ * - Evita solapamiento mediante guardia `isRunning`.
+ * - Solo invoca `cleanupExpiredUploads`, que nunca toca imágenes permanentes (`attached`).
+ */
+function createExpiredUploadsCleanupScheduler(options = {}) {
+  const pgPool = options.pool || defaultPool;
+  const storageService = options.storageService || createStorageService();
+  const intervalMinutes = Number(options.intervalMinutes ?? 60);
+  const cleanupFn = options.cleanupFn || cleanupExpiredUploads;
+  const logger = options.logger || console;
+
+  let activeTimer = null;
+  let isRunning = false;
+
+  async function runNow() {
+    if (isRunning) {
+      return { skipped: true, reason: 'already_running' };
+    }
+
+    isRunning = true;
+    try {
+      const summary = await cleanupFn({
+        pool: pgPool,
+        storageService,
+        retryExpired: true,
+      });
+
+      if (summary.claimedCount > 0 || summary.deletedCount > 0 || summary.failedCount > 0) {
+        logger.log(
+          JSON.stringify({
+            event: 'periodic_cleanup_expired_uploads',
+            claimedCount: summary.claimedCount,
+            deletedCount: summary.deletedCount,
+            failedCount: summary.failedCount,
+          })
+        );
+      }
+
+      return summary;
+    } catch (err) {
+      logger.error(
+        '[CleanupScheduler] Error durante la limpieza periódica de temporales:',
+        (err && (err.code || err.message)) || 'Error desconocido'
+      );
+      return {
+        claimedCount: 0,
+        deletedCount: 0,
+        failedCount: 1,
+        failedIds: [],
+      };
+    } finally {
+      isRunning = false;
+    }
+  }
+
+  function start() {
+    if (activeTimer || !Number.isFinite(intervalMinutes) || intervalMinutes <= 0) {
+      return false;
+    }
+
+    const intervalMs = Math.round(intervalMinutes * 60 * 1000);
+    activeTimer = setInterval(() => {
+      void runNow();
+    }, intervalMs);
+
+    if (typeof activeTimer.unref === 'function') {
+      activeTimer.unref();
+    }
+
+    return true;
+  }
+
+  function stop() {
+    if (!activeTimer) {
+      return false;
+    }
+
+    clearInterval(activeTimer);
+    activeTimer = null;
+    return true;
+  }
+
+  function isScheduled() {
+    return activeTimer !== null;
+  }
+
+  return {
+    start,
+    stop,
+    runNow,
+    isScheduled,
+  };
+}
+
 module.exports = {
   cleanupExpiredUploads,
+  createExpiredUploadsCleanupScheduler,
 };
