@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi perfil y estilo — ClawSET</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:opsz,wght@5..1200,500;5..1200,600;5..1200,700&family=Source+Code+Pro:wght@500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+  </head>
+  <body class="auth-checking">
+    <header id="app-header"></header>
+
+    <main class="app-main stack-lg">
+      <section class="page-header" style="margin-bottom: 0;">
+        <div class="page-header-copy">
+          <span class="eyebrow">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            Cuenta y perfil de estilo
+          </span>
+          <h1 id="profile-page-title">Mi perfil</h1>
+          <p class="text-muted">
+            Administra tus datos personales, tus preferencias declaradas y tu historial del
+            cuestionario de estilo.
+          </p>
+        </div>
+        <div class="page-header-actions">
+          <a class="btn btn-secondary" href="/pages/avatar.html">
+            <span class="material-symbols-outlined" aria-hidden="true">accessibility_new</span>
+            Mi Avatar
+          </a>
+          <button id="btn-logout" type="button" class="btn btn-outline">
+            <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+            Cerrar sesión
+          </button>
+        </div>
+      </section>
+
+      <div id="profile-global-alert" class="alert alert-error" role="alert" hidden></div>
+
+      <!-- Pestañas de sección -->
+      <div class="tabs-bar" role="tablist" aria-label="Secciones de perfil">
+        <button id="tab-btn-cuenta" class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="cuenta">
+          Mi cuenta
+        </button>
+        <button id="tab-btn-estilo" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="estilo">
+          Mi estilo
+        </button>
+        <button id="tab-btn-preferencias" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="preferencias">
+          Editar preferencias
+        </button>
+        <button id="tab-btn-cuestionario" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="cuestionario">
+          Cuestionario e historial
+        </button>
+      </div>
+
+      <!-- PANEL 1: MI CUENTA -->
+      <section id="panel-cuenta" class="bento-grid" role="tabpanel" aria-labelledby="tab-btn-cuenta">
+        <article class="card span-7 stack-md">
+          <div class="row-wrap">
+            <span id="account-avatar-initials" class="user-avatar-badge" style="width: 56px; height: 56px; font-size: 1.35rem;">C</span>
+            <div class="stack-sm" style="gap: 0.2rem;">
+              <h2 id="account-full-name" style="font-size: 1.45rem;">Usuaria</h2>
+              <p id="account-email-display" class="text-sm text-muted"></p>
+              <div class="row-wrap" style="gap: 0.45rem;">
+                <span id="account-status-badge" class="badge badge-success">Cuenta activa</span>
+                <span id="account-questionnaire-badge" class="badge badge-neutral">Pendiente</span>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div id="account-alert" class="alert alert-error" role="alert" hidden></div>
+
+          <form id="account-form" class="stack-md" novalidate>
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field-label" for="account-name">
+                  <span>Nombre <span class="field-required">*</span></span>
+                </label>
+                <input id="account-name" name="name" type="text" class="field-input" maxlength="100" required />
+                <span class="field-error" data-error-for="name"></span>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="account-lastname">
+                  <span>Apellido <span class="field-required">*</span></span>
+                </label>
+                <input id="account-lastname" name="lastName" type="text" class="field-input" maxlength="100" required />
+                <span class="field-error" data-error-for="lastName"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="account-email-readonly">
+                <span>Correo electrónico</span>
+              </label>
+              <input id="account-email-readonly" type="email" class="field-input" disabled />
+              <span class="field-hint">El correo electrónico registrado no se modifica desde esta vista.</span>
+            </div>
+
+            <div>
+              <button id="account-save-btn" type="submit" class="btn btn-primary">
+                Guardar cambios personales
+              </button>
+            </div>
+          </form>
+        </article>
+
+        <aside class="span-5 stack-md">
+          <div class="card-lavender stack-md">
+            <div class="stack-sm" style="gap: 0.25rem;">
+              <span class="badge badge-primary" style="width: fit-content;">Opcional</span>
+              <h3>Mi Avatar y medidas corporales</h3>
+              <p class="text-sm text-muted">
+                Personaliza un avatar 2D, utiliza el maniquí genérico neutro, previsualiza tus
+                outfits guardados o administra tus medidas privadas.
+              </p>
+            </div>
+            <div class="row-wrap">
+              <a class="btn btn-primary btn-sm" href="/pages/avatar.html">
+                <span class="material-symbols-outlined" aria-hidden="true">accessibility_new</span>
+                Abrir Mi Avatar
+              </a>
+              <a class="btn btn-outline btn-sm" href="/pages/avatar.html#medidas">
+                Medidas privadas
+              </a>
+            </div>
+          </div>
+
+          <div class="card-tonal stack-md">
+            <h3>Sesión activa</h3>
+            <p class="text-sm text-muted">
+              Tu sesión está protegida por cookies seguras y validación en servidor. Puedes cerrar
+              sesión en cualquier momento desde este dispositivo.
+            </p>
+            <div>
+              <button id="btn-logout-secondary" type="button" class="btn btn-outline">
+                <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+                Cerrar sesión
+              </button>
+            </div>
+          </div>
+
+          <div class="card stack-md" style="border-color: rgba(186, 26, 26, 0.3);">
+            <div class="stack-sm" style="gap: 0.25rem;">
+              <h3 style="color: var(--color-error);">Desactivar cuenta</h3>
+              <p class="text-sm text-muted">
+                La desactivación es lógica: cerrará todas tus sesiones activas e impedirá iniciar
+                sesión nuevamente, conservando la trazabilidad histórica del sistema. El correo
+                asociado no podrá reutilizarse para crear una cuenta nueva.
+              </p>
+            </div>
+            <div>
+              <button id="btn-open-deactivate-modal" type="button" class="btn btn-danger-tonal">
+                <span class="material-symbols-outlined" aria-hidden="true">no_accounts</span>
+                Desactivar mi cuenta
+              </button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- PANEL 2: MI ESTILO (Declaradas vs Inferidas separadas) -->
+      <section id="panel-estilo" class="bento-grid" role="tabpanel" aria-labelledby="tab-btn-estilo" hidden>
+        <article class="card span-8 stack-md">
+          <div class="row-between">
+            <div class="stack-sm" style="gap: 0.2rem;">
+              <span class="eyebrow">Preferencias declaradas</span>
+              <h2>Tu perfil de estilo actual</h2>
+            </div>
+            <div class="row-wrap">
+              <button id="btn-go-edit-prefs" type="button" class="btn btn-secondary btn-sm">
+                Editar preferencias
+              </button>
+              <button id="btn-go-quiz" type="button" class="btn btn-outline btn-sm">
+                Responder cuestionario
+              </button>
+            </div>
+          </div>
+          <div id="style-declared-view" class="stack-md"></div>
+        </article>
+
+        <aside class="card-tonal span-4 stack-md">
+          <div class="stack-sm" style="gap: 0.25rem;">
+            <span class="badge badge-neutral" style="width: fit-content;">Solo lectura</span>
+            <h3>Preferencias inferidas</h3>
+            <p class="text-sm text-muted">
+              Esta sección está separada de tus preferencias declaradas y no puede editarse
+              manualmente desde la interfaz.
+            </p>
+          </div>
+          <div id="style-inferred-view" class="stack-sm"></div>
+        </aside>
+      </section>
+
+      <!-- PANEL 3: EDITAR PREFERENCIAS DECLARADAS -->
+      <section id="panel-preferencias" class="card stack-lg" role="tabpanel" aria-labelledby="tab-btn-preferencias" hidden>
+        <div class="stack-sm">
+          <span class="eyebrow">Edición manual</span>
+          <h2>Editar preferencias declaradas</h2>
+          <p class="text-sm text-muted">
+            Personaliza tu estilo principal, tus estilos secundarios (máximo 4) y las nueve
+            preferencias administradas por ClawSET.
+          </p>
+        </div>
+
+        <div id="prefs-alert" class="alert alert-error" role="alert" hidden></div>
+
+        <form id="prefs-form" class="stack-lg" novalidate>
+          <!-- Estilo principal -->
+          <div class="field">
+            <label class="field-label" for="pref-main-style">
+              <span>Estilo principal</span>
+            </label>
+            <select id="pref-main-style" name="mainStyle" class="field-select"></select>
+            <span class="field-error" data-error-for="mainStyle"></span>
+          </div>
+
+          <!-- Estilos secundarios -->
+          <div class="field">
+            <div class="field-label">
+              <span>Estilos secundarios</span>
+              <span id="pref-secondary-count" class="font-mono text-xs text-subtle">0 / 4</span>
+            </div>
+            <div id="pref-secondary-styles" class="chip-group"></div>
+            <span class="field-error" data-error-for="secondaryStyles"></span>
+          </div>
+
+          <!-- Sensaciones deseadas -->
+          <div class="field">
+            <div class="field-label"><span>¿Cómo quieres sentirte al vestir?</span></div>
+            <div id="pref-desired-feelings" class="chip-group"></div>
+            <span class="field-error" data-error-for="desiredFeelings"></span>
+          </div>
+
+          <!-- Colores favoritos -->
+          <div class="field">
+            <div class="field-label"><span>Colores favoritos</span></div>
+            <div id="pref-preferred-colors" class="chip-group"></div>
+            <span class="field-error" data-error-for="preferredColors"></span>
+          </div>
+
+          <!-- Colores evitados -->
+          <div class="field">
+            <div class="field-label"><span>Colores que prefieres evitar</span></div>
+            <div id="pref-avoided-colors" class="chip-group"></div>
+            <span class="field-hint">No puedes elegir un color que ya esté en tus colores favoritos.</span>
+            <span class="field-error" data-error-for="avoidedColors"></span>
+          </div>
+
+          <!-- Estilos evitados -->
+          <div class="field">
+            <div class="field-label"><span>Estilos que prefieres evitar</span></div>
+            <div id="pref-avoided-styles" class="chip-group"></div>
+            <span class="field-hint">No puedes evitar tu estilo principal ni tus estilos secundarios.</span>
+            <span class="field-error" data-error-for="avoidedStyles"></span>
+          </div>
+
+          <!-- Nivel de comodidad -->
+          <div class="field">
+            <label class="field-label" for="pref-comfort-level">
+              <span>Importancia de la comodidad</span>
+            </label>
+            <select id="pref-comfort-level" name="comfortLevel" class="field-select"></select>
+            <span class="field-error" data-error-for="comfortLevel"></span>
+          </div>
+
+          <!-- Cortes y ajustes -->
+          <div class="field">
+            <div class="field-label">
+              <span>Preferencias de ajuste y corte</span>
+              <span id="pref-fits-count" class="font-mono text-xs text-subtle">0 / 5</span>
+            </div>
+            <div id="pref-preferred-fits" class="chip-group"></div>
+            <span class="field-error" data-error-for="preferredFits"></span>
+          </div>
+
+          <!-- Ocasiones frecuentes -->
+          <div class="field">
+            <div class="field-label"><span>Ocasiones más frecuentes</span></div>
+            <div id="pref-frequent-occasions" class="chip-group"></div>
+            <span class="field-error" data-error-for="frequentOccasions"></span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label class="field-label" for="pref-avoided-details">
+                <span>Prendas o detalles que prefieres evitar</span>
+                <span id="pref-avoided-details-count" class="font-mono text-xs text-subtle">0 / 300</span>
+              </label>
+              <textarea
+                id="pref-avoided-details"
+                name="avoidedDetails"
+                class="field-textarea"
+                maxlength="300"
+                placeholder="Ej. Prefiero evitar tacones muy altos o telas rígidas."
+              ></textarea>
+              <span class="field-error" data-error-for="avoidedDetails"></span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="pref-style-goal">
+                <span>Objetivo principal de estilo</span>
+                <span id="pref-style-goal-count" class="font-mono text-xs text-subtle">0 / 300</span>
+              </label>
+              <textarea
+                id="pref-style-goal"
+                name="styleGoal"
+                class="field-textarea"
+                maxlength="300"
+                placeholder="Ej. Vestir más profesional y armoniosa sin perder comodidad."
+              ></textarea>
+              <span class="field-error" data-error-for="styleGoal"></span>
+            </div>
+          </div>
+
+          <div class="row-between">
+            <button id="prefs-reset-btn" type="button" class="btn btn-ghost">
+              Restablecer cambios
+            </button>
+            <button id="prefs-save-btn" type="submit" class="btn btn-primary btn-lg">
+              Guardar preferencias declaradas
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- PANEL 4: CUESTIONARIO E HISTORIAL -->
+      <section id="panel-cuestionario" class="stack-lg" role="tabpanel" aria-labelledby="tab-btn-cuestionario" hidden>
+        <article class="card stack-md">
+          <div class="row-between">
+            <div class="stack-sm" style="gap: 0.25rem;">
+              <span class="eyebrow">Cuestionario de estilo</span>
+              <h2>Responder o actualizar tus respuestas</h2>
+              <p class="text-sm text-muted">
+                Cada nuevo envío crea una versión vigente sin eliminar tus envíos anteriores.
+              </p>
+            </div>
+            <button id="btn-toggle-retake" type="button" class="btn btn-primary">
+              <span class="material-symbols-outlined" aria-hidden="true">quiz</span>
+              Responder cuestionario
+            </button>
+          </div>
+
+          <!-- Asistente inline para volver a responder -->
+          <div id="retake-wizard-box" class="card-tonal stack-md" hidden>
+            <div class="stack-sm">
+              <div class="row-between">
+                <span id="retake-counter" class="eyebrow font-mono">Pregunta 1 de 11</span>
+                <button id="btn-cancel-retake" type="button" class="btn btn-ghost btn-sm">
+                  Cancelar
+                </button>
+              </div>
+              <div class="progress-track">
+                <div id="retake-progress-fill" class="progress-fill" style="width: 9%;"></div>
+              </div>
+            </div>
+
+            <div id="retake-question-container" class="stack-md"></div>
+            <div id="retake-error" class="alert alert-error" role="alert" hidden></div>
+
+            <div class="row-between">
+              <button id="btn-retake-prev" type="button" class="btn btn-outline">Anterior</button>
+              <div class="row-wrap">
+                <button id="btn-retake-next" type="button" class="btn btn-primary">Siguiente</button>
+                <button id="btn-retake-submit" type="button" class="btn btn-primary" hidden>
+                  Guardar nuevo envío
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card stack-md">
+          <div class="stack-sm" style="gap: 0.2rem;">
+            <span class="eyebrow">Historial inmutable</span>
+            <h3>Envíos registrados del cuestionario</h3>
+            <p class="text-sm text-muted">
+              Consulta tu envío vigente y todos tus envíos históricos en modo de solo lectura.
+            </p>
+          </div>
+          <div id="questionnaire-history-list" class="stack-md"></div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Modal de desactivación lógica de cuenta -->
+    <div id="deactivate-modal" class="modal-backdrop" hidden>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="deactivate-modal-title">
+        <div class="modal-header">
+          <h3 id="deactivate-modal-title" style="color: var(--color-error);">
+            Confirmar desactivación de cuenta
+          </h3>
+          <button type="button" class="btn btn-ghost btn-sm" data-modal-close aria-label="Cerrar diálogo">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="alert alert-warning">
+          <span class="material-symbols-outlined" aria-hidden="true">warning</span>
+          <span>
+            Esta acción desactivará tu cuenta de forma lógica, invalidará todas tus sesiones activas
+            y no podrás volver a iniciar sesión con este correo.
+          </span>
+        </div>
+
+        <div id="deactivate-alert" class="alert alert-error" role="alert" hidden></div>
+
+        <form id="deactivate-form" class="stack-md" novalidate>
+          <div class="field">
+            <label class="field-label" for="deactivate-password">
+              <span>Ingresa tu contraseña actual para confirmar <span class="field-required">*</span></span>
+            </label>
+            <div class="password-wrapper">
+              <input
+                id="deactivate-password"
+                name="currentPassword"
+                type="password"
+                class="field-input"
+                autocomplete="current-password"
+                maxlength="128"
+                placeholder="Tu contraseña actual"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-toggle-password="deactivate-password"
+                aria-label="Mostrar contraseña"
+                aria-pressed="false"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span class="field-error" data-error-for="currentPassword"></span>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" data-modal-close>Cancelar</button>
+            <button id="deactivate-confirm-btn" type="submit" class="btn btn-danger">
+              Confirmar desactivación
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <nav id="mobile-dock"></nav>
+
+    <script type="module" src="/assets/js/pages/profile.page.js"></script>
+  </body>
+</html>

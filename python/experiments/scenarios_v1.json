@@ -1,0 +1,572 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Banco de 22 escenarios de referencia cualitativos (Etapa 8B.1 / 8B.2). Las expectativas son cualitativas y NO representan puntuaciones validadas por especialistas.",
+  "scenarios": [
+    {
+      "id": "ESC-01",
+      "category": "Armonía cromática",
+      "garments": [
+        { "id": "1", "name": "Blusa blanca", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["spring", "autumn", "all_season"], "associatedStyles": ["minimalist"], "pattern": "Liso", "material": "Algodón" },
+        { "id": "2", "name": "Pantalón beige", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "beige", "secondaryColors": [], "seasons": ["spring", "autumn", "all_season"], "associatedStyles": ["minimalist"], "pattern": "Liso", "material": "Algodón" },
+        { "id": "3", "name": "Mocasines marrones", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "brown", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"], "pattern": "Liso", "material": "Cuero" }
+      ],
+      "request": { "occasion": "work_study", "desiredStyle": "minimalist", "weather": { "temperature": 21, "condition": "mild" } },
+      "profile": { "mainStyle": "minimalist", "secondaryStyles": ["classic"], "declaredPreferences": { "preferredColors": ["beige", "white"] } },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Alta / Muy alta",
+      "expectedBand": "high",
+      "justification": "Paleta neutra con contraste suave de luminosidad y coherencia total de estilo/ocasión.",
+      "source": "Ou & Luo (2006); Vaccaro et al. (2016)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-02",
+      "category": "Contraste intencional",
+      "garments": [
+        { "id": "1", "name": "Polo blanco", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["spring", "summer", "all_season"], "associatedStyles": ["casual"], "pattern": "Liso" },
+        { "id": "2", "name": "Jean azul", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "blue", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["casual"], "pattern": "Liso", "material": "Denim" },
+        { "id": "3", "name": "Zapatillas rojas", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "red", "secondaryColors": ["white"], "seasons": ["all_season"], "associatedStyles": ["streetwear"], "pattern": "Liso" }
+      ],
+      "request": { "occasion": "daily", "desiredStyle": "casual", "weather": { "temperature": 22, "condition": "sunny" } },
+      "profile": { "questionnaireStatus": "skipped", "mainStyle": null, "secondaryStyles": [], "declaredPreferences": {} },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Media-Alta / Alta",
+      "expectedBand": "mid_high_or_high",
+      "justification": "Acento cromático rojo anclado en base neutra+azul; contraste intencional válido.",
+      "source": "O'Connor (2010); Li et al. (2025)",
+      "confidence": "Media-Alta"
+    },
+    {
+      "id": "ESC-03",
+      "category": "Conflicto cromático",
+      "garments": [
+        { "id": "1", "name": "Top naranja", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "orange", "secondaryColors": ["yellow"], "seasons": ["spring", "autumn"], "associatedStyles": ["casual"] },
+        { "id": "2", "name": "Falda morada", "outfitRole": "lower_body", "categoryCode": "skirts_shorts", "mainColor": "purple", "secondaryColors": ["pink"], "seasons": ["spring"], "associatedStyles": ["romantic"] },
+        { "id": "3", "name": "Botas verdes", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "green", "secondaryColors": [], "seasons": ["autumn"], "associatedStyles": ["edgy"] },
+        { "id": "4", "name": "Bolso amarillo", "outfitRole": "accessory", "categoryCode": "accessories", "mainColor": "yellow", "secondaryColors": ["red"], "seasons": ["all_season"], "associatedStyles": ["bohemian"] }
+      ],
+      "request": { "occasion": "daily", "weather": { "temperature": 20, "condition": "cloudy" } },
+      "profile": null,
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Baja / Media-Baja",
+      "expectedBand": "low_or_mid_low",
+      "justification": "Sobrecarga de 4 cromáticos distantes sin anclaje neutro + dispersión de estilos.",
+      "source": "Shamoi et al. (2020); Regla R7",
+      "confidence": "Media-Alta"
+    },
+    {
+      "id": "ESC-04",
+      "category": "Estilos complementarios",
+      "garments": [
+        { "id": "1", "name": "Blusa blanca", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"], "pattern": "Liso" },
+        { "id": "2", "name": "Pantalón negro", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["minimalist"], "pattern": "Liso" },
+        { "id": "3", "name": "Tacones beige", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "beige", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["elegant"], "pattern": "Liso" }
+      ],
+      "request": { "occasion": "work_study", "desiredStyle": "classic", "weather": { "temperature": 20, "condition": "mild" } },
+      "profile": { "mainStyle": "classic", "secondaryStyles": ["minimalist"], "declaredPreferences": {} },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Alta / Muy alta",
+      "expectedBand": "high",
+      "justification": "Etiquetas distintas pero altamente complementarias según matriz de estilos.",
+      "source": "Shirkhani et al. (2023)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-05",
+      "category": "Estilos poco coherentes",
+      "garments": [
+        { "id": "1", "name": "Vestido de seda negro", "outfitRole": "full_body", "categoryCode": "dresses_jumpsuits", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["elegant"], "material": "Seda", "pattern": "Liso" },
+        { "id": "2", "name": "Zapatillas deportivas neón", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "yellow", "secondaryColors": ["green"], "seasons": ["all_season"], "associatedStyles": ["sporty"], "material": "Malla deportiva" }
+      ],
+      "request": { "occasion": "formal_events", "desiredStyle": "elegant", "weather": { "temperature": 19, "condition": "cloudy" } },
+      "profile": { "mainStyle": "elegant", "secondaryStyles": [], "declaredPreferences": {} },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Baja / Media-Baja",
+      "expectedBand": "low_or_mid_low",
+      "justification": "Choque elegant vs. sporty y tejidos incompatibles en ocasión formal.",
+      "source": "Vaccaro et al. (2016); Reglas R5/R9",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-06",
+      "category": "Ocasión formal adecuada",
+      "garments": [
+        { "id": "1", "name": "Vestido azul marino", "outfitRole": "full_body", "categoryCode": "dresses_jumpsuits", "mainColor": "blue", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["elegant"], "pattern": "Liso" },
+        { "id": "2", "name": "Blazer negro", "outfitRole": "outerwear", "categoryCode": "jackets_coats", "mainColor": "black", "secondaryColors": [], "seasons": ["autumn", "spring"], "associatedStyles": ["classic"], "pattern": "Liso" },
+        { "id": "3", "name": "Tacones negros", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["elegant"], "pattern": "Liso" }
+      ],
+      "request": { "occasion": "formal_events", "desiredStyle": "elegant", "weather": { "temperature": 17, "condition": "cloudy" } },
+      "profile": { "mainStyle": "elegant", "secondaryStyles": ["classic"], "declaredPreferences": {} },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Alta / Muy alta",
+      "expectedBand": "high",
+      "justification": "Coherencia plena de ocasión formal, capas adecuadas al fresco y paleta sobria.",
+      "source": "Vaccaro et al. (2016); Criterio profesional",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-07",
+      "category": "Ocasión deportiva adecuada",
+      "garments": [
+        { "id": "1", "name": "Polo transpirable gris", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "gray", "secondaryColors": [], "seasons": ["summer", "spring"], "associatedStyles": ["sporty"], "material": "Transpirable" },
+        { "id": "2", "name": "Short negro", "outfitRole": "lower_body", "categoryCode": "skirts_shorts", "mainColor": "black", "secondaryColors": [], "seasons": ["summer", "spring"], "associatedStyles": ["sporty"] },
+        { "id": "3", "name": "Zapatillas blancas", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["sporty"] }
+      ],
+      "request": { "occasion": "sports", "desiredStyle": "sporty", "weather": { "temperature": 24, "condition": "sunny" } },
+      "profile": { "mainStyle": "sporty", "secondaryStyles": ["casual"], "declaredPreferences": { "comfortLevel": "high" } },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Alta / Muy alta",
+      "expectedBand": "high",
+      "justification": "Alta adecuación a sports, confort alto y temporadas consistentes.",
+      "source": "Criterio profesional",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-08",
+      "category": "Ocasión deportiva con prendas formales",
+      "garments": [
+        { "id": "1", "name": "Blusa seda blanca", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["elegant"], "material": "Seda" },
+        { "id": "2", "name": "Pantalón sastre negro", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "3", "name": "Zapatos de vestir negros", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["elegant"] }
+      ],
+      "request": { "occasion": "sports", "weather": { "temperature": 22, "condition": "sunny" } },
+      "profile": null,
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Baja / Media-Baja",
+      "expectedBand": "low_or_mid_low",
+      "justification": "Buen color/estilo interno, pero inadecuado para actividad deportiva (Regla R9).",
+      "source": "Abugabah et al. (2020); Regla R9",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-09",
+      "category": "Clima frío adecuado",
+      "garments": [
+        { "id": "1", "name": "Suéter beige lana", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "beige", "secondaryColors": [], "seasons": ["winter"], "associatedStyles": ["minimalist"], "material": "Lana" },
+        { "id": "2", "name": "Pantalón negro", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "black", "secondaryColors": [], "seasons": ["autumn", "winter"], "associatedStyles": ["minimalist"], "material": "Paño" },
+        { "id": "3", "name": "Abrigo gris", "outfitRole": "outerwear", "categoryCode": "jackets_coats", "mainColor": "gray", "secondaryColors": [], "seasons": ["winter"], "associatedStyles": ["minimalist"], "material": "Lana" },
+        { "id": "4", "name": "Botines negros", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "black", "secondaryColors": [], "seasons": ["winter"], "associatedStyles": ["minimalist"], "material": "Cuero" }
+      ],
+      "request": { "occasion": "work_study", "desiredStyle": "minimalist", "weather": { "temperature": 9, "condition": "cold" } },
+      "profile": { "mainStyle": "minimalist", "secondaryStyles": [], "declaredPreferences": {} },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Alta / Muy alta",
+      "expectedBand": "high",
+      "justification": "Temporadas invernales, capa outerwear presente y materiales abrigados.",
+      "source": "Estimación heurística climática (con límite de Islam et al. 2023)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-10",
+      "category": "Conflicto climático frío (anti-ocultamiento)",
+      "garments": [
+        { "id": "1", "name": "Top tirantes blanco", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["summer"], "associatedStyles": ["casual"], "material": "Lino" },
+        { "id": "2", "name": "Short beige", "outfitRole": "lower_body", "categoryCode": "skirts_shorts", "mainColor": "beige", "secondaryColors": [], "seasons": ["summer"], "associatedStyles": ["casual"], "material": "Lino" },
+        { "id": "3", "name": "Sandalias beige", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "beige", "secondaryColors": [], "seasons": ["summer"], "associatedStyles": ["casual"] }
+      ],
+      "request": { "occasion": "daily", "desiredStyle": "casual", "weather": { "temperature": 7, "condition": "cold" } },
+      "profile": { "mainStyle": "casual", "secondaryStyles": [], "declaredPreferences": { "preferredColors": ["white", "beige"] } },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Baja (nunca Alta)",
+      "expectedBand": "low",
+      "justification": "Gran color/preferencias pero conflicto severo con 7 °C cold sin abrigo (Regla R2).",
+      "source": "Regla inicial #2 / anti-ocultamiento",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-11",
+      "category": "Conflicto climático calor (anti-ocultamiento)",
+      "garments": [
+        { "id": "1", "name": "Suéter lana gris", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "gray", "secondaryColors": [], "seasons": ["winter"], "associatedStyles": ["minimalist"], "material": "Lana" },
+        { "id": "2", "name": "Pantalón grueso negro", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "black", "secondaryColors": [], "seasons": ["winter"], "associatedStyles": ["minimalist"], "material": "Paño" },
+        { "id": "3", "name": "Abrigo negro", "outfitRole": "outerwear", "categoryCode": "jackets_coats", "mainColor": "black", "secondaryColors": [], "seasons": ["winter"], "associatedStyles": ["minimalist"], "material": "Lana" },
+        { "id": "4", "name": "Botines negros", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "black", "secondaryColors": [], "seasons": ["winter"], "associatedStyles": ["minimalist"], "material": "Cuero" }
+      ],
+      "request": { "occasion": "daily", "desiredStyle": "minimalist", "weather": { "temperature": 32, "condition": "hot" } },
+      "profile": { "mainStyle": "minimalist", "secondaryStyles": [], "declaredPreferences": { "preferredColors": ["black"] } },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Baja (nunca Alta)",
+      "expectedBand": "low",
+      "justification": "Conflicto severo con calor extremo (32 °C hot) + outerwear de invierno (Regla R2).",
+      "source": "Regla inicial #2 / anti-ocultamiento",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-12",
+      "category": "Clima lluvioso con abrigo",
+      "garments": [
+        { "id": "1", "name": "Polo blanco", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["casual"], "material": "Algodón" },
+        { "id": "2", "name": "Jean azul", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "blue", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["casual"], "material": "Denim" },
+        { "id": "3", "name": "Chaqueta impermeable negra", "outfitRole": "outerwear", "categoryCode": "jackets_coats", "mainColor": "black", "secondaryColors": [], "seasons": ["autumn", "winter"], "associatedStyles": ["casual"], "material": "Impermeable" },
+        { "id": "4", "name": "Botines negros", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "black", "secondaryColors": [], "seasons": ["autumn"], "associatedStyles": ["casual"], "material": "Cuero" }
+      ],
+      "request": { "occasion": "travel", "desiredStyle": "casual", "weather": { "temperature": 15, "condition": "rainy" } },
+      "profile": { "mainStyle": "casual", "secondaryStyles": [], "declaredPreferences": { "comfortLevel": "high" } },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Alta",
+      "expectedBand": "high",
+      "justification": "Capa protectora presente + comodidad + paleta neutra/azul coherente.",
+      "source": "Criterio profesional",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-13",
+      "category": "Preferencias personales — Usuaria A",
+      "garments": [
+        { "id": "1", "name": "Blusa negra", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["minimalist"] },
+        { "id": "2", "name": "Pantalón gris", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "gray", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["minimalist"] },
+        { "id": "3", "name": "Zapatillas blancas", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["minimalist"] }
+      ],
+      "request": { "occasion": "daily", "weather": { "temperature": 21, "condition": "mild" } },
+      "profile": { "mainStyle": "minimalist", "secondaryStyles": [], "declaredPreferences": { "preferredColors": ["black", "gray"] } },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Alta (y estrictamente superior a ESC-14)",
+      "expectedBand": "high",
+      "justification": "Alineación directa con estilo y colores favoritos declarados.",
+      "source": "Shamoi et al. (2020); Nie et al. (2023)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-14",
+      "category": "Preferencias personales — Usuaria B (mismo outfit)",
+      "garments": [
+        { "id": "1", "name": "Blusa negra", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["minimalist"] },
+        { "id": "2", "name": "Pantalón gris", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "gray", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["minimalist"] },
+        { "id": "3", "name": "Zapatillas blancas", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["minimalist"] }
+      ],
+      "request": { "occasion": "daily", "weather": { "temperature": 21, "condition": "mild" } },
+      "profile": { "mainStyle": "romantic", "secondaryStyles": [], "declaredPreferences": { "avoidedColors": ["black", "gray"], "avoidedStyles": ["minimalist"] } },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Inferior a ESC-13 (penalización blanda sin 422)",
+      "expectedBand": "lower_than_ESC-13",
+      "justification": "Misma estética objetiva, penalizada por colores y estilo evitados del perfil.",
+      "source": "Shamoi et al. (2020); Nie et al. (2023)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-15",
+      "category": "Datos ausentes: sin clima ni perfil",
+      "garments": [
+        { "id": "1", "name": "Blusa blanca", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "2", "name": "Pantalón negro", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["minimalist"] },
+        { "id": "3", "name": "Zapatos negros", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] }
+      ],
+      "request": { "occasion": "work_study", "weather": {} },
+      "profile": { "questionnaireStatus": "skipped", "mainStyle": null, "secondaryStyles": [], "declaredPreferences": {} },
+      "expectedEvaluableDimensions": ["color", "style", "occasion"],
+      "qualitativeExpectation": "Alta (sin caer hacia ~50 por omitir W y P)",
+      "expectedBand": "high",
+      "justification": "Redistribución exacta de pesos sobre C, S, O sin rellenar 0.5.",
+      "source": "Política de datos ausentes (8B.1 Sec. 4.7)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-16",
+      "category": "Atributos faltantes en prendas (solo color evaluable)",
+      "garments": [
+        { "id": "1", "name": "Polo blanco", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": [], "associatedStyles": [], "material": null },
+        { "id": "2", "name": "Jean azul", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "blue", "secondaryColors": [], "seasons": [], "associatedStyles": [], "material": null },
+        { "id": "3", "name": "Zapatillas blancas", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "white", "secondaryColors": [], "seasons": [], "associatedStyles": [], "material": null }
+      ],
+      "request": { "occasion": "daily", "weather": {} },
+      "profile": { "questionnaireStatus": "pending", "mainStyle": null, "secondaryStyles": [], "declaredPreferences": {} },
+      "expectedEvaluableDimensions": ["color"],
+      "qualitativeExpectation": "Alta / Media-Alta (basada solo en color)",
+      "expectedBand": "high",
+      "justification": "Evalúa únicamente color sin penalizar atributos ausentes ni producir NaN.",
+      "source": "Política de datos ausentes (8B.1 Sec. 4.7)",
+      "confidence": "Media-Alta"
+    },
+    {
+      "id": "ESC-17A",
+      "category": "Cambio de 1 prenda: calzado coherente",
+      "garments": [
+        { "id": "1", "name": "Vestido romántico rosa", "outfitRole": "full_body", "categoryCode": "dresses_jumpsuits", "mainColor": "pink", "secondaryColors": [], "seasons": ["spring", "summer"], "associatedStyles": ["romantic"] },
+        { "id": "2", "name": "Sandalias beige románticas", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "beige", "secondaryColors": [], "seasons": ["spring", "summer"], "associatedStyles": ["romantic"] }
+      ],
+      "request": { "occasion": "dates", "desiredStyle": "romantic", "weather": { "temperature": 22, "condition": "mild" } },
+      "profile": { "mainStyle": "romantic", "secondaryStyles": [], "declaredPreferences": {} },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Superior a ESC-17B (Alta)",
+      "expectedBand": "high",
+      "justification": "Calzado coherente en estilo y paleta con el vestido romántico.",
+      "source": "Shirkhani et al. (2023)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-17B",
+      "category": "Cambio de 1 prenda: calzado discordante",
+      "garments": [
+        { "id": "1", "name": "Vestido romántico rosa", "outfitRole": "full_body", "categoryCode": "dresses_jumpsuits", "mainColor": "pink", "secondaryColors": [], "seasons": ["spring", "summer"], "associatedStyles": ["romantic"] },
+        { "id": "2", "name": "Botas deportivas negras", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "black", "secondaryColors": [], "seasons": ["winter"], "associatedStyles": ["sporty"] }
+      ],
+      "request": { "occasion": "dates", "desiredStyle": "romantic", "weather": { "temperature": 22, "condition": "mild" } },
+      "profile": { "mainStyle": "romantic", "secondaryStyles": [], "declaredPreferences": {} },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Inferior a ESC-17A",
+      "expectedBand": "lower_than_ESC-17A",
+      "justification": "Cambiar solo el calzado hacia uno sporty invernal degrada estilo, clima y ocasión.",
+      "source": "Shirkhani et al. (2023)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-18A",
+      "category": "Cambio de 1 prenda: con blazer en clima frío (12 °C)",
+      "garments": [
+        { "id": "1", "name": "Blusa blanca", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "2", "name": "Pantalón negro", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "3", "name": "Botines negros", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "4", "name": "Blazer negro", "outfitRole": "outerwear", "categoryCode": "jackets_coats", "mainColor": "black", "secondaryColors": [], "seasons": ["autumn", "winter"], "associatedStyles": ["classic"], "material": "Paño" }
+      ],
+      "request": { "occasion": "work_study", "weather": { "temperature": 12, "condition": "cold" } },
+      "profile": null,
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Superior a ESC-18B",
+      "expectedBand": "high",
+      "justification": "Añadir outerwear abrigado mejora adecuación climática a 12 °C.",
+      "source": "Evaluación de outfit completo (8B.1 Sec. 4.8)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-18B",
+      "category": "Cambio de 1 prenda: sin blazer en clima frío (12 °C)",
+      "garments": [
+        { "id": "1", "name": "Blusa blanca", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "2", "name": "Pantalón negro", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "3", "name": "Botines negros", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] }
+      ],
+      "request": { "occasion": "work_study", "weather": { "temperature": 12, "condition": "cold" } },
+      "profile": null,
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Inferior a ESC-18A",
+      "expectedBand": "lower_than_ESC-18A",
+      "justification": "Sin capa de abrigo en 12 °C cold reduce adecuación climática.",
+      "source": "Evaluación de outfit completo (8B.1 Sec. 4.8)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-18C",
+      "category": "Cambio de 1 prenda: sin blazer en clima caluroso (30 °C)",
+      "garments": [
+        { "id": "1", "name": "Blusa blanca", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "2", "name": "Pantalón negro", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "3", "name": "Botines negros", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] }
+      ],
+      "request": { "occasion": "work_study", "weather": { "temperature": 30, "condition": "hot" } },
+      "profile": null,
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Superior a ESC-18D",
+      "expectedBand": "higher_than_ESC-18D",
+      "justification": "Sin outerwear resulta más adecuado a 30 °C hot que llevar blazer de paño.",
+      "source": "Evaluación de outfit completo (8B.1 Sec. 4.8)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-18D",
+      "category": "Cambio de 1 prenda: con blazer en clima caluroso (30 °C)",
+      "garments": [
+        { "id": "1", "name": "Blusa blanca", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "2", "name": "Pantalón negro", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "3", "name": "Botines negros", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "4", "name": "Blazer negro", "outfitRole": "outerwear", "categoryCode": "jackets_coats", "mainColor": "black", "secondaryColors": [], "seasons": ["autumn", "winter"], "associatedStyles": ["classic"], "material": "Paño" }
+      ],
+      "request": { "occasion": "work_study", "weather": { "temperature": 30, "condition": "hot" } },
+      "profile": null,
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Inferior a ESC-18C",
+      "expectedBand": "lower_than_ESC-18C",
+      "justification": "Añadir blazer de paño invernal a 30 °C penaliza fuertemente el clima.",
+      "source": "Evaluación de outfit completo (8B.1 Sec. 4.8)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-19A",
+      "category": "Cambio de contexto (mismo outfit en daily)",
+      "garments": [
+        { "id": "1", "name": "Polo negro", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["casual"] },
+        { "id": "2", "name": "Jean azul", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "blue", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["casual"] },
+        { "id": "3", "name": "Zapatillas blancas", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["casual"] }
+      ],
+      "request": { "occasion": "daily", "weather": { "temperature": 22, "condition": "mild" } },
+      "profile": null,
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Alta (muy superior a ESC-19B)",
+      "expectedBand": "high",
+      "justification": "Look casual cotidiano plenamente alineado con ocasión daily.",
+      "source": "Abugabah et al. (2020)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-19B",
+      "category": "Cambio de contexto (mismo outfit en formal_events)",
+      "garments": [
+        { "id": "1", "name": "Polo negro", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["casual"] },
+        { "id": "2", "name": "Jean azul", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "blue", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["casual"] },
+        { "id": "3", "name": "Zapatillas blancas", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["casual"] }
+      ],
+      "request": { "occasion": "formal_events", "weather": { "temperature": 22, "condition": "mild" } },
+      "profile": null,
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Baja / Media-Baja (muy inferior a ESC-19A)",
+      "expectedBand": "lower_than_ESC-19A",
+      "justification": "Mismas prendas, pero casual en formal_events reduce fuertemente la ocasión.",
+      "source": "Abugabah et al. (2020); Regla R9",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-20A",
+      "category": "Cohesión por acento de accesorio (bolso beige clásico)",
+      "garments": [
+        { "id": "1", "name": "Blusa blanca", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "2", "name": "Pantalón negro", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "3", "name": "Zapatos beige", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "beige", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "4", "name": "Bolso beige clásico", "outfitRole": "accessory", "categoryCode": "accessories", "mainColor": "beige", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] }
+      ],
+      "request": { "occasion": "work_study", "desiredStyle": "classic", "weather": { "temperature": 21, "condition": "mild" } },
+      "profile": null,
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Superior a ESC-20B (Alta)",
+      "expectedBand": "high",
+      "justification": "Repetición de acento beige en calzado+bolso y coherencia de estilo classic.",
+      "source": "Distribución cromática y estilo completo",
+      "confidence": "Media-Alta"
+    },
+    {
+      "id": "ESC-20B",
+      "category": "Cohesión por acento de accesorio (bolso verde deportivo)",
+      "garments": [
+        { "id": "1", "name": "Blusa blanca", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "2", "name": "Pantalón negro", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "3", "name": "Zapatos beige", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "beige", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "4", "name": "Mochila deportiva verde", "outfitRole": "accessory", "categoryCode": "accessories", "mainColor": "green", "secondaryColors": ["orange"], "seasons": ["all_season"], "associatedStyles": ["sporty"] }
+      ],
+      "request": { "occasion": "work_study", "desiredStyle": "classic", "weather": { "temperature": 21, "condition": "mild" } },
+      "profile": null,
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Inferior a ESC-20A",
+      "expectedBand": "lower_than_ESC-20A",
+      "justification": "Accesorio sporty con colores sin enlace reduce cohesión cromática y estilística.",
+      "source": "Distribución cromática y estilo completo",
+      "confidence": "Media-Alta"
+    },
+    {
+      "id": "ESC-21",
+      "category": "Mezcla de estampados múltiples",
+      "garments": [
+        { "id": "1", "name": "Blusa rayas", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "blue", "secondaryColors": ["white"], "seasons": ["spring", "autumn"], "associatedStyles": ["casual"], "pattern": "Rayas" },
+        { "id": "2", "name": "Falda floral", "outfitRole": "lower_body", "categoryCode": "skirts_shorts", "mainColor": "red", "secondaryColors": ["green"], "seasons": ["spring"], "associatedStyles": ["romantic"], "pattern": "Floral" },
+        { "id": "3", "name": "Chaqueta cuadros", "outfitRole": "outerwear", "categoryCode": "jackets_coats", "mainColor": "yellow", "secondaryColors": ["purple"], "seasons": ["autumn"], "associatedStyles": ["preppy"], "pattern": "Cuadros" },
+        { "id": "4", "name": "Zapatos negros", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"], "pattern": "Liso" }
+      ],
+      "request": { "occasion": "dates", "weather": { "temperature": 20, "condition": "mild" } },
+      "profile": null,
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Media-Baja / Baja",
+      "expectedBand": "low_or_mid_low",
+      "justification": "Competencia de 3 estampados distintos + sobrecarga cromática de 3+ colores.",
+      "source": "Señal blanda de textura/estampado y paleta",
+      "confidence": "Media"
+    },
+    {
+      "id": "ESC-22",
+      "category": "Armario pequeño con única combinación débil (sin 422)",
+      "garments": [
+        { "id": "1", "name": "Camisa deportiva roja", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "red", "secondaryColors": [], "seasons": ["summer"], "associatedStyles": ["sporty"], "material": "Transpirable" },
+        { "id": "2", "name": "Pantalón formal gris", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "gray", "secondaryColors": [], "seasons": ["winter"], "associatedStyles": ["elegant"], "material": "Paño" },
+        { "id": "3", "name": "Sandalias amarillas", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "yellow", "secondaryColors": [], "seasons": ["summer"], "associatedStyles": ["casual"] }
+      ],
+      "request": { "occasion": "formal_events", "weather": { "temperature": 10, "condition": "cold" } },
+      "profile": { "mainStyle": "minimalist", "secondaryStyles": [], "declaredPreferences": {} },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Baja (devuelta honestamente sin error 422)",
+      "expectedBand": "low",
+      "justification": "Cumple estructura mínima; debe puntuar bajo por choques de estilo, ocasión y clima.",
+      "source": "Política sin umbral arbitrario de rechazo (8B.1 Sec. 4.8)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-23A",
+      "category": "No dominancia de accesorio (accesorio discordante con base coherente)",
+      "garments": [
+        { "id": "1", "name": "Blusa blanca", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "2", "name": "Pantalón negro", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "3", "name": "Zapatos negros clásicos", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "4", "name": "Gorra deportiva naranja", "outfitRole": "accessory", "categoryCode": "accessories", "mainColor": "orange", "secondaryColors": [], "seasons": ["summer"], "associatedStyles": ["sporty"] }
+      ],
+      "request": { "occasion": "work_study", "desiredStyle": "classic", "weather": { "temperature": 21, "condition": "mild" } },
+      "profile": null,
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Superior a ESC-23B (el accesorio atenúa levemente pero no destruye la base)",
+      "expectedBand": "higher_than_ESC-23B",
+      "justification": "Un accesorio discordante debe tener menor impacto que una prenda estructural discordante.",
+      "source": "Requisito de no dominancia de accesorios (Etapa 8B.2.1 Sec. 5)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-23B",
+      "category": "No dominancia de accesorio (calzado estructural discordante)",
+      "garments": [
+        { "id": "1", "name": "Blusa blanca", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "2", "name": "Pantalón negro", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["classic"] },
+        { "id": "3", "name": "Zapatillas deportivas naranjas", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "orange", "secondaryColors": [], "seasons": ["summer"], "associatedStyles": ["sporty"] }
+      ],
+      "request": { "occasion": "work_study", "desiredStyle": "classic", "weather": { "temperature": 21, "condition": "mild" } },
+      "profile": null,
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Inferior a ESC-23A",
+      "expectedBand": "lower_than_ESC-23A",
+      "justification": "El calzado es prenda estructural y su conflicto impacta más que el de un accesorio.",
+      "source": "Requisito de no dominancia de accesorios (Etapa 8B.2.1 Sec. 5)",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-24",
+      "category": "Doble conflicto contextual (ocasión baja + clima bajo)",
+      "garments": [
+        { "id": "1", "name": "Polo deportivo rojo", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "red", "secondaryColors": [], "seasons": ["summer"], "associatedStyles": ["sporty"], "material": "Transpirable" },
+        { "id": "2", "name": "Short deportivo negro", "outfitRole": "lower_body", "categoryCode": "skirts_shorts", "mainColor": "black", "secondaryColors": [], "seasons": ["summer"], "associatedStyles": ["sporty"] },
+        { "id": "3", "name": "Zapatillas blancas", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "white", "secondaryColors": [], "seasons": ["summer"], "associatedStyles": ["sporty"] }
+      ],
+      "request": { "occasion": "formal_events", "weather": { "temperature": 6, "condition": "cold" } },
+      "profile": null,
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather"],
+      "qualitativeExpectation": "Muy baja / Baja (inferior a conflicto simple ESC-10)",
+      "expectedBand": "low",
+      "justification": "Doble conflicto severo (formal_events + 6 °C cold con ropa deportiva de verano) debe puntuar por debajo de un conflicto simple.",
+      "source": "Verificación de reglas R2 + R8 + R9 sin sobreconteo desproporcionado",
+      "confidence": "Alta"
+    },
+    {
+      "id": "ESC-25",
+      "category": "Prenda parcial sin atributos mezclada con prendas completas",
+      "garments": [
+        { "id": "1", "name": "Blusa blanca", "outfitRole": "upper_body", "categoryCode": "tops_blouses", "mainColor": "white", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["minimalist"] },
+        { "id": "2", "name": "Pantalón negro", "outfitRole": "lower_body", "categoryCode": "pants_jeans", "mainColor": "black", "secondaryColors": [], "seasons": ["all_season"], "associatedStyles": ["minimalist"] },
+        { "id": "3", "name": "Zapatos beige sin etiquetas", "outfitRole": "footwear", "categoryCode": "footwear", "mainColor": "beige", "secondaryColors": [], "seasons": [], "associatedStyles": [], "material": null }
+      ],
+      "request": { "occasion": "work_study", "desiredStyle": "minimalist", "weather": { "temperature": 21, "condition": "mild" } },
+      "profile": { "mainStyle": "minimalist", "secondaryStyles": [], "declaredPreferences": {} },
+      "expectedEvaluableDimensions": ["color", "style", "occasion", "weather", "preferences"],
+      "qualitativeExpectation": "Alta (prenda sin seasons/associatedStyles no debe recibir penalización artificial)",
+      "expectedBand": "high",
+      "justification": "Una prenda sin atributos opcionales se excluye del promedio/mínimo de ese subcomponente sin asignarle 0.",
+      "source": "Política de datos ausentes (Etapa 8B.2.1 Sec. 5 req. 4)",
+      "confidence": "Alta"
+    }
+  ],
+  "pairwiseExpectations": [
+    { "higher": "ESC-13", "lower": "ESC-14", "reason": "Preferencias alineadas (Usuaria A) > colores y estilo evitados (Usuaria B)" },
+    { "higher": "ESC-17A", "lower": "ESC-17B", "reason": "Calzado romántico > botas deportivas invernales con vestido romántico" },
+    { "higher": "ESC-18A", "lower": "ESC-18B", "reason": "Con blazer en 12 °C frío > sin blazer" },
+    { "higher": "ESC-18C", "lower": "ESC-18D", "reason": "Sin blazer en 30 °C calor > con blazer de paño invernal" },
+    { "higher": "ESC-19A", "lower": "ESC-19B", "reason": "Look casual en daily >> mismo look en formal_events" },
+    { "higher": "ESC-20A", "lower": "ESC-20B", "reason": "Bolso beige clásico (acento coherente) > mochila verde deportiva" },
+    { "higher": "ESC-09", "lower": "ESC-10", "reason": "Outfit de invierno en 9 °C >> outfit de verano en 7 °C" },
+    { "higher": "ESC-06", "lower": "ESC-05", "reason": "Outfit formal coherente >> vestido seda + zapatillas deportivas en evento formal" },
+    { "higher": "ESC-07", "lower": "ESC-08", "reason": "Outfit deportivo en sports >> outfit sastre elegante en sports" },
+    { "higher": "ESC-01", "lower": "ESC-03", "reason": "Paleta neutra armónica >> sobrecarga de 4 cromáticos sin ancla" },
+    { "higher": "ESC-01", "lower": "ESC-02", "reason": "Paleta neutra con perfil alineado >= contraste intencional sin perfil (sin paradoja R11)" },
+    { "higher": "ESC-23A", "lower": "ESC-23B", "reason": "Accesorio discordante impacta menos que calzado estructural discordante" },
+    { "higher": "ESC-10", "lower": "ESC-24", "reason": "Conflicto simple climático > doble conflicto (ocasión + clima)" }
+  ]
+}

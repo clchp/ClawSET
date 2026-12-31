@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agregar prenda — ClawSET</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:opsz,wght@5..1200,500;5..1200,600;5..1200,700&family=Source+Code+Pro:wght@500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+  </head>
+  <body class="auth-checking">
+    <header id="app-header"></header>
+
+    <main class="app-main stack-lg">
+      <section class="page-header" style="margin-bottom: 0;">
+        <div class="page-header-copy">
+          <a class="text-sm text-muted row-wrap" style="gap: 0.35rem;" href="/pages/wardrobe.html">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            Volver a Mi armario
+          </a>
+          <h1>Agregar prenda</h1>
+          <p class="text-muted">
+            Sube una fotografía privada, analízala opcionalmente con IA o completa los atributos de
+            tu prenda manualmente antes de guardarla.
+          </p>
+        </div>
+      </section>
+
+      <div id="garment-form-alert" class="alert alert-error" role="alert" hidden></div>
+
+      <div class="detail-grid">
+        <!-- Columna izquierda: Subida y previsualización privada -->
+        <section class="card stack-md">
+          <div class="stack-sm" style="gap: 0.2rem;">
+            <span class="eyebrow">Paso 1 · Fotografía privada</span>
+            <h3>Imagen de la prenda</h3>
+            <p class="text-sm text-muted">
+              Formatos JPEG, PNG o WebP hasta 5 MB. Eliminamos automáticamente metadatos EXIF
+              sensibles y no admitimos archivos SVG.
+            </p>
+          </div>
+
+          <div id="upload-alert" class="alert alert-error" role="alert" hidden></div>
+
+          <div id="upload-dropzone" class="upload-dropzone" tabindex="0" role="button" aria-label="Seleccionar fotografía de prenda">
+            <input
+              id="garment-file-input"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+              hidden
+            />
+            <span class="empty-state-icon">
+              <span class="material-symbols-outlined" style="font-size: 1.8rem;" aria-hidden="true">add_a_photo</span>
+            </span>
+            <div class="stack-sm" style="gap: 0.25rem;">
+              <strong id="upload-dropzone-title">Haz clic o arrastra una fotografía aquí</strong>
+              <span class="text-xs text-muted">JPEG, PNG o WebP · Máximo 5 MB</span>
+            </div>
+          </div>
+
+          <div id="upload-preview-panel" class="stack-md" hidden>
+            <div class="upload-preview-frame">
+              <img id="upload-preview-img" alt="Vista previa privada de la prenda subida" />
+            </div>
+            <div class="row-between">
+              <div class="stack-sm" style="gap: 0.15rem;">
+                <span class="badge badge-success" style="width: fit-content;">Fotografía lista</span>
+                <span id="upload-meta-text" class="text-xs text-muted font-mono"></span>
+              </div>
+              <button id="btn-replace-photo" type="button" class="btn btn-outline btn-sm">
+                Cambiar fotografía
+              </button>
+            </div>
+
+            <!-- Análisis visual asistido opcional (Etapa 8A) -->
+            <div id="ai-analysis-card" class="card-lavender stack-sm" style="padding: var(--space-4);">
+              <div class="row-between" style="align-items: center;">
+                <div class="stack-sm" style="gap: 0.15rem;">
+                  <span class="eyebrow">
+                    <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+                    Asistente visual (opcional)
+                  </span>
+                  <p class="text-xs text-muted">
+                    Sugiere categoría, colores, estampado, estilos, temporadas y una estimación
+                    visual del material. Siempre podrás corregir todo antes de guardar.
+                  </p>
+                </div>
+              </div>
+              <div>
+                <button id="btn-analyze-ai" type="button" class="btn btn-secondary btn-block">
+                  <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+                  Analizar prenda con IA
+                </button>
+              </div>
+              <div id="ai-analysis-alert" class="alert alert-warning" role="status" hidden></div>
+              <div id="ai-suggestions-panel" class="card stack-sm" style="padding: var(--space-4);" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Columna derecha: Confirmar datos manuales o asistidos -->
+        <section class="card stack-md">
+          <div class="stack-sm" style="gap: 0.2rem;">
+            <span class="eyebrow">Paso 2 · Confirmar datos</span>
+            <h3>Atributos de la prenda</h3>
+            <p class="text-sm text-muted">
+              Revisa o completa los campos. La prenda solo se guarda cuando confirmes abajo, con
+              estado inicial <strong>Disponible</strong>.
+            </p>
+          </div>
+
+          <form id="create-garment-form" class="stack-md" novalidate>
+            <div class="field">
+              <label class="field-label" for="garment-name">
+                <span>Nombre de la prenda <span class="field-required">*</span></span>
+              </label>
+              <input
+                id="garment-name"
+                name="name"
+                type="text"
+                class="field-input"
+                maxlength="150"
+                placeholder="Ej. Blazer beige estructurado"
+                required
+              />
+              <span class="field-error" data-error-for="name"></span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field-label" for="garment-category">
+                  <span>Categoría principal <span class="field-required">*</span></span>
+                </label>
+                <select id="garment-category" name="categoryId" class="field-select" required>
+                  <option value="">Selecciona una categoría</option>
+                </select>
+                <span class="field-error" data-error-for="categoryId"></span>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="garment-subcategory">
+                  <span>Subcategoría (opcional)</span>
+                </label>
+                <select id="garment-subcategory" name="subcategoryId" class="field-select" disabled>
+                  <option value="">Ninguna</option>
+                </select>
+                <span class="field-hint">Puedes crear subcategorías desde Mi armario.</span>
+                <span class="field-error" data-error-for="subcategoryId"></span>
+              </div>
+            </div>
+
+            <!-- Color principal -->
+            <div class="field">
+              <div class="field-label">
+                <span>Color principal <span class="field-required">*</span></span>
+              </div>
+              <div id="garment-main-color-chips" class="chip-group" data-field="mainColor"></div>
+              <span class="field-error" data-error-for="mainColor"></span>
+            </div>
+
+            <!-- Colores secundarios -->
+            <div class="field">
+              <div class="field-label"><span>Colores secundarios (opcional)</span></div>
+              <div id="garment-secondary-color-chips" class="chip-group" data-field="secondaryColors"></div>
+              <span class="field-error" data-error-for="secondaryColors"></span>
+            </div>
+
+            <!-- Estilos asociados -->
+            <div class="field">
+              <div class="field-label"><span>Estilos asociados (opcional)</span></div>
+              <div id="garment-styles-chips" class="chip-group" data-field="associatedStyles"></div>
+              <span class="field-error" data-error-for="associatedStyles"></span>
+            </div>
+
+            <!-- Temporadas -->
+            <div class="field">
+              <div class="field-label"><span>Temporadas (opcional)</span></div>
+              <div id="garment-seasons-chips" class="chip-group" data-field="seasons"></div>
+              <span class="field-error" data-error-for="seasons"></span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field-label" for="garment-material">
+                  <span>Material (opcional)</span>
+                </label>
+                <input
+                  id="garment-material"
+                  name="material"
+                  type="text"
+                  class="field-input"
+                  maxlength="100"
+                  placeholder="Ej. Lino y algodón"
+                />
+                <span class="field-error" data-error-for="material"></span>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="garment-pattern">
+                  <span>Estampado (opcional)</span>
+                </label>
+                <input
+                  id="garment-pattern"
+                  name="pattern"
+                  type="text"
+                  class="field-input"
+                  maxlength="100"
+                  placeholder="Ej. Liso, rayas finas, cuadros"
+                />
+                <span class="field-error" data-error-for="pattern"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="garment-description">
+                <span>Notas o descripción (opcional)</span>
+                <span id="garment-desc-count" class="font-mono text-xs text-subtle">0 / 1000</span>
+              </label>
+              <textarea
+                id="garment-description"
+                name="description"
+                class="field-textarea"
+                maxlength="1000"
+                placeholder="Ej. Ideal para oficina o salidas semi formales."
+              ></textarea>
+              <span class="field-error" data-error-for="description"></span>
+            </div>
+
+            <div class="row-between">
+              <a class="btn btn-outline" href="/pages/wardrobe.html">Cancelar</a>
+              <button id="garment-submit-btn" type="submit" class="btn btn-primary btn-lg">
+                Guardar prenda en mi armario
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <nav id="mobile-dock"></nav>
+
+    <script type="module" src="/assets/js/pages/garmentForm.page.js"></script>
+  </body>
+</html>

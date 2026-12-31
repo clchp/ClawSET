@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi armario — ClawSET</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:opsz,wght@5..1200,500;5..1200,600;5..1200,700&family=Source+Code+Pro:wght@500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+  </head>
+  <body class="auth-checking">
+    <header id="app-header"></header>
+
+    <main class="app-main stack-lg">
+      <section class="page-header" style="margin-bottom: 0;">
+        <div class="page-header-copy">
+          <span class="eyebrow">
+            <span class="material-symbols-outlined" aria-hidden="true">checkroom</span>
+            Armario digital privado
+          </span>
+          <h1>Mi armario</h1>
+          <p class="text-muted">
+            Explora, filtra y organiza tus prendas en las siete categorías oficiales de ClawSET.
+          </p>
+        </div>
+        <div class="page-header-actions">
+          <button id="btn-open-subcategories-modal" type="button" class="btn btn-outline">
+            <span class="material-symbols-outlined" aria-hidden="true">category</span>
+            Gestionar subcategorías
+          </button>
+          <a class="btn btn-primary" href="/pages/garment-form.html">
+            <span class="material-symbols-outlined" aria-hidden="true">add_a_photo</span>
+            Agregar prenda
+          </a>
+        </div>
+      </section>
+
+      <div id="wardrobe-alert" class="alert alert-error" role="alert" hidden></div>
+
+      <!-- Categorías oficiales (7 fijas + Todas) -->
+      <section class="card stack-md">
+        <div class="stack-sm">
+          <span class="text-xs eyebrow">Categorías principales</span>
+          <div id="category-chips" class="chip-group" role="group" aria-label="Filtrar por categoría"></div>
+        </div>
+
+        <!-- Barra de filtros compatibles con GET /api/v1/garments -->
+        <form id="wardrobe-filters-form" class="filters-bar" novalidate>
+          <div class="field">
+            <label class="field-label" for="filter-search"><span>Buscar por nombre</span></label>
+            <input
+              id="filter-search"
+              name="search"
+              type="search"
+              class="field-input"
+              maxlength="100"
+              placeholder="Ej. Blazer lino, jeans rectos..."
+            />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="filter-subcategory"><span>Subcategoría</span></label>
+            <select id="filter-subcategory" name="subcategoryId" class="field-select" disabled>
+              <option value="">Selecciona una categoría</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="filter-status"><span>Disponibilidad</span></label>
+            <select id="filter-status" name="status" class="field-select">
+              <option value="">Todas</option>
+              <option value="available">Disponible</option>
+              <option value="unavailable">No disponible</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="filter-color"><span>Color</span></label>
+            <select id="filter-color" name="color" class="field-select">
+              <option value="">Todos los colores</option>
+            </select>
+          </div>
+
+          <div class="row-wrap">
+            <button type="submit" class="btn btn-secondary">Filtrar</button>
+            <button id="btn-clear-filters" type="button" class="btn btn-ghost">Limpiar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Resumen de resultados -->
+      <div class="row-between">
+        <p id="wardrobe-count-label" class="text-sm text-muted font-mono">Cargando prendas...</p>
+      </div>
+
+      <!-- Estado: Armario completamente vacío -->
+      <section id="wardrobe-empty-initial" class="empty-state" hidden>
+        <div class="empty-state-icon">
+          <span class="material-symbols-outlined" style="font-size: 1.9rem;" aria-hidden="true">checkroom</span>
+        </div>
+        <div class="stack-sm" style="max-width: 48ch;">
+          <h2>Tu armario aún está vacío</h2>
+          <p class="text-muted">
+            Comienza agregando tu primera prenda con una fotografía privada y sus atributos básicos.
+          </p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="/pages/garment-form.html">
+          <span class="material-symbols-outlined" aria-hidden="true">add_a_photo</span>
+          Agregar mi primera prenda
+        </a>
+      </section>
+
+      <!-- Estado: Sin resultados con filtros -->
+      <section id="wardrobe-empty-filtered" class="empty-state" hidden>
+        <div class="empty-state-icon">
+          <span class="material-symbols-outlined" style="font-size: 1.9rem;" aria-hidden="true">filter_alt_off</span>
+        </div>
+        <div class="stack-sm" style="max-width: 48ch;">
+          <h3>No encontramos prendas con esos filtros</h3>
+          <p class="text-muted">
+            Prueba quitando algún filtro o limpiando tu búsqueda para ver todo tu armario.
+          </p>
+        </div>
+        <button id="btn-reset-empty-filters" type="button" class="btn btn-secondary">
+          Limpiar filtros
+        </button>
+      </section>
+
+      <!-- Grid de prendas -->
+      <section id="wardrobe-grid" class="garment-grid" aria-label="Listado de prendas"></section>
+
+      <!-- Paginación -->
+      <div id="wardrobe-pagination" class="pagination-bar" hidden>
+        <span id="pagination-info" class="text-sm text-muted font-mono">Página 1 de 1</span>
+        <div class="row-wrap">
+          <button id="btn-page-prev" type="button" class="btn btn-outline btn-sm">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+            Anterior
+          </button>
+          <button id="btn-page-next" type="button" class="btn btn-outline btn-sm">
+            Siguiente
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal: Gestionar subcategorías personalizadas -->
+    <div id="subcategories-modal" class="modal-backdrop" hidden>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="subcat-modal-title">
+        <div class="modal-header">
+          <div class="stack-sm" style="gap: 0.15rem;">
+            <h3 id="subcat-modal-title">Gestionar subcategorías</h3>
+            <p class="text-xs text-muted">
+              Crea, renombra o desactiva tus subcategorías personalizadas dentro de las siete
+              categorías oficiales.
+            </p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" data-modal-close aria-label="Cerrar diálogo">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div id="subcat-alert" class="alert alert-error" role="alert" hidden></div>
+
+        <div class="field">
+          <label class="field-label" for="subcat-category-select">
+            <span>Categoría principal</span>
+          </label>
+          <select id="subcat-category-select" class="field-select"></select>
+        </div>
+
+        <form id="subcat-create-form" class="row-wrap" style="align-items: flex-start;" novalidate>
+          <div class="field" style="flex: 1; min-width: 200px;">
+            <label class="sr-only" for="subcat-new-name">Nombre de nueva subcategoría</label>
+            <input
+              id="subcat-new-name"
+              name="name"
+              type="text"
+              class="field-input"
+              maxlength="100"
+              placeholder="Ej. Blusas de lino"
+              required
+            />
+            <span class="field-error" data-error-for="name"></span>
+          </div>
+          <button id="subcat-create-btn" type="submit" class="btn btn-primary">
+            Agregar
+          </button>
+        </form>
+
+        <div class="stack-sm">
+          <span class="text-xs eyebrow">Subcategorías en esta categoría</span>
+          <div id="subcat-list" class="stack-sm"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-modal-close>Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <nav id="mobile-dock"></nav>
+
+    <script type="module" src="/assets/js/pages/wardrobe.page.js"></script>
+  </body>
+</html>

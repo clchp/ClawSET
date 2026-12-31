@@ -1,0 +1,80 @@
+'use strict';
+
+function sendPrivateImageStream(res, next, { stream, mimeType }) {
+  res.setHeader('Content-Type', mimeType);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cache-Control', 'private, no-store');
+  res.setHeader('Content-Disposition', 'inline');
+
+  stream.on('error', (err) => {
+    if (!res.headersSent) {
+      return next(err);
+    }
+    res.destroy(err);
+  });
+
+  stream.pipe(res);
+}
+
+function createOutfitsController(outfitsService) {
+  return {
+    async listOutfits(req, res) {
+      const result = await outfitsService.listOutfits(req.auth.userId, req.query);
+      return res.status(200).json(result);
+    },
+
+    async getOutfitById(req, res) {
+      const outfit = await outfitsService.getOutfitById(req.auth.userId, req.params.id);
+      return res.status(200).json({ data: outfit });
+    },
+
+    async getOutfitElementImage(req, res, next) {
+      const image = await outfitsService.getOutfitElementImageStream(
+        req.auth.userId,
+        req.params.id
+      );
+      return sendPrivateImageStream(res, next, image);
+    },
+
+    async toggleFavorite(req, res) {
+      const updated = await outfitsService.toggleFavorite(
+        req.auth.userId,
+        req.params.id,
+        req.body
+      );
+      return res.status(200).json({ data: updated });
+    },
+
+    async editOutfitElements(req, res) {
+      const newVersion = await outfitsService.editOutfitElements(
+        req.auth.userId,
+        req.params.id,
+        req.body
+      );
+      return res.status(201).json({ data: newVersion });
+    },
+
+    async listRatingReasons(req, res) {
+      const reasons = await outfitsService.listRatingReasons();
+      return res.status(200).json({ data: reasons });
+    },
+
+    async getOutfitRating(req, res) {
+      const rating = await outfitsService.getOutfitRating(req.auth.userId, req.params.id);
+      return res.status(200).json({ data: rating });
+    },
+
+    async upsertOutfitRating(req, res) {
+      const rating = await outfitsService.upsertOutfitRating(
+        req.auth.userId,
+        req.params.id,
+        req.body
+      );
+      return res.status(200).json({ data: rating });
+    },
+  };
+}
+
+module.exports = {
+  createOutfitsController,
+};

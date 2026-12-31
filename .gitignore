@@ -1,0 +1,40 @@
+# Variables de entorno (nunca subir secretos)
+.env
+.env.*
+!.env.example
+!backend/.env.example
+
+# Claves, certificados y bases de datos locales
+*.pem
+*.key
+*.sqlite
+*.db
+*.dump
+
+# Dependencias Node.js
+node_modules/
+backend/node_modules/
+
+# Almacenamiento privado de imágenes y archivos temporales
+private_storage/
+backend/private_storage/
+uploads/
+tmp/
+temp/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

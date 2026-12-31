@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalle de prenda — ClawSET</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:opsz,wght@5..1200,500;5..1200,600;5..1200,700&family=Source+Code+Pro:wght@500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+  </head>
+  <body class="auth-checking">
+    <header id="app-header"></header>
+
+    <main class="app-main stack-lg">
+      <div class="row-between">
+        <a class="text-sm text-muted row-wrap" style="gap: 0.35rem;" href="/pages/wardrobe.html">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          Volver a Mi armario
+        </a>
+      </div>
+
+      <div id="detail-error-state" class="empty-state" hidden>
+        <div class="empty-state-icon">
+          <span class="material-symbols-outlined" style="font-size: 1.9rem;" aria-hidden="true">search_off</span>
+        </div>
+        <h2 id="detail-error-title">Prenda no encontrada</h2>
+        <p id="detail-error-message" class="text-muted">
+          No pudimos cargar esta prenda o ya fue eliminada de tu armario.
+        </p>
+        <a class="btn btn-primary" href="/pages/wardrobe.html">Volver a Mi armario</a>
+      </div>
+
+      <section id="detail-content" class="detail-grid" hidden>
+        <!-- Fotografía privada (solo lectura) -->
+        <aside class="card stack-md">
+          <div class="upload-preview-frame" style="max-width: 100%;">
+            <img id="detail-image" alt="Fotografía privada de la prenda" />
+          </div>
+          <div class="row-between">
+            <span id="detail-status-badge" class="badge badge-success">Disponible</span>
+            <span id="detail-created-at" class="text-xs text-muted"></span>
+          </div>
+          <p class="text-xs text-subtle">
+            La fotografía original se conserva de forma privada durante toda la historia de la
+            prenda y no se reemplaza al editar sus atributos.
+          </p>
+        </aside>
+
+        <!-- Vista de detalle y panel de edición -->
+        <section class="stack-md">
+          <!-- Vista lectura -->
+          <article id="detail-view-card" class="card stack-md">
+            <div class="row-between" style="align-items: flex-start;">
+              <div class="stack-sm" style="gap: 0.25rem;">
+                <span id="detail-category-label" class="eyebrow">Categoría</span>
+                <h1 id="detail-name" style="font-size: 2rem;">Prenda</h1>
+              </div>
+              <div class="row-wrap">
+                <button id="btn-toggle-status" type="button" class="btn btn-secondary btn-sm">
+                  Cambiar disponibilidad
+                </button>
+                <button id="btn-open-edit" type="button" class="btn btn-outline btn-sm">
+                  <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                  Editar
+                </button>
+              </div>
+            </div>
+
+            <div id="detail-attributes" class="stack-md"></div>
+
+            <hr class="divider" />
+
+            <div class="row-between">
+              <span class="text-xs text-subtle">
+                Eliminar una prenda la oculta de tu armario activo preservando el historial.
+              </span>
+              <button id="btn-open-delete-modal" type="button" class="btn btn-danger-tonal btn-sm">
+                <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                Eliminar prenda
+              </button>
+            </div>
+          </article>
+
+          <!-- Panel de edición (PUT /api/v1/garments/:id, sin uploadId) -->
+          <article id="detail-edit-card" class="card stack-md" hidden>
+            <div class="row-between">
+              <div class="stack-sm" style="gap: 0.15rem;">
+                <span class="eyebrow">Editar atributos</span>
+                <h2>Modificar prenda</h2>
+              </div>
+              <button id="btn-cancel-edit" type="button" class="btn btn-ghost btn-sm">Cancelar</button>
+            </div>
+
+            <div id="edit-garment-alert" class="alert alert-error" role="alert" hidden></div>
+
+            <form id="edit-garment-form" class="stack-md" novalidate>
+              <div class="field">
+                <label class="field-label" for="edit-name">
+                  <span>Nombre <span class="field-required">*</span></span>
+                </label>
+                <input id="edit-name" name="name" type="text" class="field-input" maxlength="150" required />
+                <span class="field-error" data-error-for="name"></span>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label class="field-label" for="edit-category">
+                    <span>Categoría principal <span class="field-required">*</span></span>
+                  </label>
+                  <select id="edit-category" name="categoryId" class="field-select" required></select>
+                  <span class="field-error" data-error-for="categoryId"></span>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="edit-subcategory">
+                    <span>Subcategoría (opcional)</span>
+                  </label>
+                  <select id="edit-subcategory" name="subcategoryId" class="field-select"></select>
+                  <span class="field-error" data-error-for="subcategoryId"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-label">
+                  <span>Color principal <span class="field-required">*</span></span>
+                </div>
+                <div id="edit-main-color-chips" class="chip-group" data-field="mainColor"></div>
+                <span class="field-error" data-error-for="mainColor"></span>
+              </div>
+
+              <div class="field">
+                <div class="field-label"><span>Colores secundarios</span></div>
+                <div id="edit-secondary-color-chips" class="chip-group" data-field="secondaryColors"></div>
+                <span class="field-error" data-error-for="secondaryColors"></span>
+              </div>
+
+              <div class="field">
+                <div class="field-label"><span>Estilos asociados</span></div>
+                <div id="edit-styles-chips" class="chip-group" data-field="associatedStyles"></div>
+                <span class="field-error" data-error-for="associatedStyles"></span>
+              </div>
+
+              <div class="field">
+                <div class="field-label"><span>Temporadas</span></div>
+                <div id="edit-seasons-chips" class="chip-group" data-field="seasons"></div>
+                <span class="field-error" data-error-for="seasons"></span>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label class="field-label" for="edit-material"><span>Material</span></label>
+                  <input id="edit-material" name="material" type="text" class="field-input" maxlength="100" />
+                  <span class="field-error" data-error-for="material"></span>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="edit-pattern"><span>Estampado</span></label>
+                  <input id="edit-pattern" name="pattern" type="text" class="field-input" maxlength="100" />
+                  <span class="field-error" data-error-for="pattern"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="edit-description"><span>Descripción</span></label>
+                <textarea id="edit-description" name="description" class="field-textarea" maxlength="1000"></textarea>
+                <span class="field-error" data-error-for="description"></span>
+              </div>
+
+              <div class="row-between">
+                <button id="btn-cancel-edit-bottom" type="button" class="btn btn-outline">Cancelar</button>
+                <button id="edit-save-btn" type="submit" class="btn btn-primary">
+                  Guardar cambios
+                </button>
+              </div>
+            </form>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <!-- Modal de eliminación lógica de prenda -->
+    <div id="delete-garment-modal" class="modal-backdrop" hidden>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-garment-title">
+        <div class="modal-header">
+          <h3 id="delete-garment-title" style="color: var(--color-error);">
+            Eliminar prenda del armario
+          </h3>
+          <button type="button" class="btn btn-ghost btn-sm" data-modal-close aria-label="Cerrar diálogo">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <p class="text-sm text-muted">
+          ¿Confirmas que deseas eliminar <strong id="delete-garment-name">esta prenda</strong>?
+          Dejará de aparecer en tu armario activo, pero se conservará su referencia histórica.
+        </p>
+
+        <div id="delete-garment-alert" class="alert alert-error" role="alert" hidden></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-modal-close>Cancelar</button>
+          <button id="btn-confirm-delete-garment" type="button" class="btn btn-danger">
+            Sí, eliminar prenda
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav id="mobile-dock"></nav>
+
+    <script type="module" src="/assets/js/pages/garmentDetail.page.js"></script>
+  </body>
+</html>

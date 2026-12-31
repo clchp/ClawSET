@@ -1,0 +1,457 @@
+{
+  "schemaVersion": "1.1.0",
+  "configId": "clawset-fuzzy-v1.1",
+  "status": "experimental_calibration_v1_1_pending_specialist_validation",
+  "description": "Fuente única de parámetros v1.1 compartida entre Python (Etapa 8B.2.1) y futuro Node.js (Etapa 8B.3). Incorpora partición Ruspini gradual, guarda unificada de conflictos severos, corrección de R11, regla moderada R12 de preferencias bajas y mezcla promedio/peor prenda estructural (beta=0.25). Parámetros pendientes de validación profesional.",
+  "dimensions": ["color", "style", "occasion", "weather", "preferences"],
+  "intrinsicDimensions": ["color", "style", "occasion", "weather"],
+  "personalDimensions": ["preferences"],
+  "operators": {
+    "and": "min",
+    "or": "max",
+    "not": "complement",
+    "implication": "min",
+    "ruleWeightApplication": "multiply",
+    "defuzzification": "discrete_centroid",
+    "outputGrid": {
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "roundingDecimals": 2
+  },
+  "aggregation": {
+    "defaultMethod": "algebraic_sum",
+    "supportedMethods": ["max", "bounded_sum", "algebraic_sum"],
+    "note": "algebraic_sum seleccionado en Etapa 8B.2: mantiene grados en [0,1], evita colapso de Capa A de max y elimina saturación dura de bounded_sum."
+  },
+  "weightSchemes": {
+    "defaultScheme": "recommended_v1",
+    "schemes": {
+      "recommended_v1": {
+        "label": "Esquema recomendado v1.1 (20/25/20/20/15)",
+        "epistemicStatus": "hypothesis_pending_validation",
+        "weights": {
+          "color": 0.2,
+          "style": 0.25,
+          "occasion": 0.2,
+          "weather": 0.2,
+          "preferences": 0.15
+        }
+      },
+      "preliminary_8b1": {
+        "label": "Esquema alternativo de comparación (20/25/20/25/10)",
+        "epistemicStatus": "hypothesis_pending_validation",
+        "weights": {
+          "color": 0.2,
+          "style": 0.25,
+          "occasion": 0.2,
+          "weather": 0.25,
+          "preferences": 0.1
+        }
+      }
+    }
+  },
+  "missingDataPolicy": {
+    "assignDefaultMidpoint": false,
+    "redistributeWeights": true,
+    "penalizeMissingOptionalAttributes": false,
+    "fallbackScoreWhenNoEvaluableDimensions": null
+  },
+  "linguisticVariables": {
+    "inputs": {
+      "color": {
+        "labelEs": "Compatibilidad cromática",
+        "domain": [0.0, 1.0],
+        "sets": {
+          "low": { "labelEs": "Baja", "type": "trapmf", "params": [0.0, 0.0, 0.15, 0.5] },
+          "medium": { "labelEs": "Media", "type": "trimf", "params": [0.15, 0.5, 0.9] },
+          "high": { "labelEs": "Alta", "type": "trapmf", "params": [0.5, 0.9, 1.0, 1.0] }
+        }
+      },
+      "style": {
+        "labelEs": "Compatibilidad estilística",
+        "domain": [0.0, 1.0],
+        "sets": {
+          "low": { "labelEs": "Baja", "type": "trapmf", "params": [0.0, 0.0, 0.15, 0.5] },
+          "medium": { "labelEs": "Media", "type": "trimf", "params": [0.15, 0.5, 0.9] },
+          "high": { "labelEs": "Alta", "type": "trapmf", "params": [0.5, 0.9, 1.0, 1.0] }
+        }
+      },
+      "occasion": {
+        "labelEs": "Adecuación a la ocasión",
+        "domain": [0.0, 1.0],
+        "sets": {
+          "low": { "labelEs": "Poco adecuada", "type": "trapmf", "params": [0.0, 0.0, 0.15, 0.5] },
+          "medium": { "labelEs": "Moderadamente adecuada", "type": "trimf", "params": [0.15, 0.5, 0.9] },
+          "high": { "labelEs": "Muy adecuada", "type": "trapmf", "params": [0.5, 0.9, 1.0, 1.0] }
+        }
+      },
+      "weather": {
+        "labelEs": "Adecuación climática",
+        "domain": [0.0, 1.0],
+        "sets": {
+          "low": { "labelEs": "Baja", "type": "trapmf", "params": [0.0, 0.0, 0.15, 0.5] },
+          "medium": { "labelEs": "Media", "type": "trimf", "params": [0.15, 0.5, 0.9] },
+          "high": { "labelEs": "Alta", "type": "trapmf", "params": [0.5, 0.9, 1.0, 1.0] }
+        }
+      },
+      "preferences": {
+        "labelEs": "Afinidad con preferencias personales",
+        "domain": [0.0, 1.0],
+        "sets": {
+          "low": { "labelEs": "Baja", "type": "trapmf", "params": [0.0, 0.0, 0.15, 0.5] },
+          "medium": { "labelEs": "Media", "type": "trimf", "params": [0.15, 0.5, 0.9] },
+          "high": { "labelEs": "Alta", "type": "trapmf", "params": [0.5, 0.9, 1.0, 1.0] }
+        }
+      }
+    },
+    "output": {
+      "name": "compatibility",
+      "labelEs": "Compatibilidad general del outfit",
+      "domain": [0.0, 100.0],
+      "sets": {
+        "very_low": { "labelEs": "Muy baja", "type": "trapmf", "params": [0.0, 0.0, 10.0, 25.0] },
+        "low": { "labelEs": "Baja", "type": "trimf", "params": [15.0, 30.0, 45.0] },
+        "medium": { "labelEs": "Media", "type": "trimf", "params": [35.0, 55.0, 75.0] },
+        "high": { "labelEs": "Alta", "type": "trimf", "params": [60.0, 77.5, 95.0] },
+        "very_high": { "labelEs": "Muy alta", "type": "trapmf", "params": [80.0, 90.0, 100.0, 100.0] }
+      }
+    }
+  },
+  "guards": {
+    "no_severe_conflict": {
+      "dimensions": ["weather", "occasion", "style"],
+      "blockedSet": "low",
+      "behaviorWhenDimensionOmitted": "ignore_omitted_dimension"
+    }
+  },
+  "rules": {
+    "layerA": {
+      "description": "Reglas base por dimensión evaluable (3 por dimensión), ponderadas por el peso normalizado w_d de la dimensión activa.",
+      "mapping": [
+        { "inputSet": "low", "outputSet": "low" },
+        { "inputSet": "medium", "outputSet": "medium" },
+        { "inputSet": "high", "outputSet": "high" }
+      ]
+    },
+    "layerB": [
+      {
+        "id": "R1",
+        "kind": "synergy",
+        "reference": "Regla inicial #1 con guarda de conflictos severos",
+        "requiredDimensions": ["color", "style"],
+        "antecedent": {
+          "type": "and",
+          "operands": [
+            { "type": "term", "dimension": "color", "set": "high" },
+            { "type": "term", "dimension": "style", "set": "high" },
+            { "type": "guard_no_severe_conflict" }
+          ]
+        },
+        "consequent": "very_high",
+        "weight": 0.3
+      },
+      {
+        "id": "R2",
+        "kind": "safeguard",
+        "reference": "Regla inicial #2 — Salvaguarda climática fuerte",
+        "requiredDimensions": ["weather"],
+        "antecedent": {
+          "type": "term",
+          "dimension": "weather",
+          "set": "low"
+        },
+        "consequent": "very_low",
+        "weight": 0.85
+      },
+      {
+        "id": "R3",
+        "kind": "synergy",
+        "reference": "Regla inicial #3 con guarda de conflictos severos",
+        "requiredDimensions": ["occasion", "style"],
+        "antecedent": {
+          "type": "and",
+          "operands": [
+            { "type": "term", "dimension": "occasion", "set": "high" },
+            { "type": "term", "dimension": "style", "set": "high" },
+            { "type": "guard_no_severe_conflict" }
+          ]
+        },
+        "consequent": "very_high",
+        "weight": 0.3
+      },
+      {
+        "id": "R4a",
+        "kind": "interaction",
+        "reference": "Regla inicial #4 (rama alta) con guarda de conflictos severos",
+        "requiredDimensions": ["preferences", "color", "style", "occasion"],
+        "antecedent": {
+          "type": "and",
+          "operands": [
+            { "type": "term", "dimension": "preferences", "set": "high" },
+            { "type": "term", "dimension": "color", "set": "medium" },
+            {
+              "type": "or",
+              "operands": [
+                { "type": "term", "dimension": "style", "set": "high" },
+                { "type": "term", "dimension": "occasion", "set": "high" }
+              ]
+            },
+            { "type": "guard_no_severe_conflict" }
+          ]
+        },
+        "consequent": "high",
+        "weight": 0.25
+      },
+      {
+        "id": "R4b",
+        "kind": "interaction",
+        "reference": "Regla inicial #4 (rama media) con guarda de conflictos severos",
+        "requiredDimensions": ["preferences", "color", "style", "occasion"],
+        "antecedent": {
+          "type": "and",
+          "operands": [
+            { "type": "term", "dimension": "preferences", "set": "high" },
+            { "type": "term", "dimension": "color", "set": "medium" },
+            { "type": "term", "dimension": "style", "set": "medium" },
+            { "type": "term", "dimension": "occasion", "set": "medium" },
+            { "type": "guard_no_severe_conflict" }
+          ]
+        },
+        "consequent": "medium",
+        "weight": 0.2
+      },
+      {
+        "id": "R5",
+        "kind": "safeguard",
+        "reference": "Regla inicial #5 — Refuerzo de doble fallo estilo + ocasión (calibrado para evitar sobreconteo con R9/R10)",
+        "requiredDimensions": ["style", "occasion"],
+        "antecedent": {
+          "type": "and",
+          "operands": [
+            { "type": "term", "dimension": "style", "set": "low" },
+            { "type": "term", "dimension": "occasion", "set": "low" }
+          ]
+        },
+        "consequent": "very_low",
+        "weight": 0.55
+      },
+      {
+        "id": "R6",
+        "kind": "synergy",
+        "reference": "Sinergia integral de contexto (color + ocasión + clima) con guarda de conflictos severos",
+        "requiredDimensions": ["color", "occasion", "weather"],
+        "antecedent": {
+          "type": "and",
+          "operands": [
+            { "type": "term", "dimension": "color", "set": "high" },
+            { "type": "term", "dimension": "occasion", "set": "high" },
+            { "type": "term", "dimension": "weather", "set": "high" },
+            { "type": "guard_no_severe_conflict" }
+          ]
+        },
+        "consequent": "very_high",
+        "weight": 0.25
+      },
+      {
+        "id": "R7",
+        "kind": "safeguard",
+        "reference": "Refuerzo de doble incoherencia estética (color bajo + estilo bajo)",
+        "requiredDimensions": ["color", "style"],
+        "antecedent": {
+          "type": "and",
+          "operands": [
+            { "type": "term", "dimension": "color", "set": "low" },
+            { "type": "term", "dimension": "style", "set": "low" }
+          ]
+        },
+        "consequent": "very_low",
+        "weight": 0.5
+      },
+      {
+        "id": "R8",
+        "kind": "safeguard",
+        "reference": "Refuerzo de doble fallo contextual (ocasión baja + clima bajo)",
+        "requiredDimensions": ["occasion", "weather"],
+        "antecedent": {
+          "type": "and",
+          "operands": [
+            { "type": "term", "dimension": "occasion", "set": "low" },
+            { "type": "term", "dimension": "weather", "set": "low" }
+          ]
+        },
+        "consequent": "very_low",
+        "weight": 0.4
+      },
+      {
+        "id": "R9",
+        "kind": "safeguard",
+        "reference": "Salvaguarda de ocasión poco adecuada (impide ocultamiento por color/estilo)",
+        "requiredDimensions": ["occasion"],
+        "antecedent": {
+          "type": "term",
+          "dimension": "occasion",
+          "set": "low"
+        },
+        "consequent": "very_low",
+        "weight": 0.6
+      },
+      {
+        "id": "R10",
+        "kind": "attenuation",
+        "reference": "Atenuación ante conflicto estilístico interno o con el estilo deseado",
+        "requiredDimensions": ["style"],
+        "antecedent": {
+          "type": "term",
+          "dimension": "style",
+          "set": "low"
+        },
+        "consequent": "low",
+        "weight": 0.55
+      },
+      {
+        "id": "R11",
+        "kind": "synergy",
+        "reference": "Sinergia cromática + afinidad personal corregida a very_high (Shamoi 2020; elimina paradoja v1.0)",
+        "requiredDimensions": ["color", "preferences"],
+        "antecedent": {
+          "type": "and",
+          "operands": [
+            { "type": "term", "dimension": "color", "set": "high" },
+            { "type": "term", "dimension": "preferences", "set": "high" },
+            { "type": "guard_no_severe_conflict" }
+          ]
+        },
+        "consequent": "very_high",
+        "weight": 0.2
+      },
+      {
+        "id": "R12",
+        "kind": "attenuation",
+        "reference": "Atenuación moderada por baja afinidad personal sin destruir compatibilidad intrínseca (sin doble conteo)",
+        "requiredDimensions": ["preferences"],
+        "antecedent": {
+          "type": "term",
+          "dimension": "preferences",
+          "set": "low"
+        },
+        "consequent": "low",
+        "weight": 0.3
+      }
+    ]
+  },
+  "featureExtraction": {
+    "roleVisualWeights": {
+      "full_body": 2.0,
+      "upper_body": 1.4,
+      "lower_body": 1.4,
+      "outerwear": 1.3,
+      "footwear": 0.9,
+      "accessory": 0.6
+    },
+    "structuralRoles": ["upper_body", "lower_body", "full_body", "footwear", "outerwear"],
+    "worstStructuralBlend": 0.25,
+    "color": {
+      "neutralColors": ["black", "white", "gray", "beige", "brown"],
+      "strongNeutralAnchorRatio": 0.45,
+      "chromaticWheelOrder": ["red", "orange", "yellow", "green", "blue", "purple", "pink"],
+      "lightnessGroups": {
+        "dark": ["black", "brown", "purple"],
+        "mid": ["gray", "blue", "green", "red", "orange"],
+        "light": ["white", "beige", "pink", "yellow"]
+      },
+      "subWeights": {
+        "paletteStructure": 0.3,
+        "pairRelations": 0.35,
+        "lightnessContrast": 0.2,
+        "accentCohesion": 0.15
+      },
+      "pairScores": {
+        "sameColor": 0.9,
+        "neutralToNeutral": 0.92,
+        "neutralToChromatic": 0.88,
+        "analogousStep1": 0.82,
+        "step2WithNeutralAnchor": 0.74,
+        "step2WithoutAnchor": 0.52,
+        "complementaryStep3WithNeutralAnchor": 0.72,
+        "complementaryStep3WithoutAnchor": 0.38
+      }
+    },
+    "style": {
+      "affinityMatrix": {
+        "casual":     { "casual": 1.00, "minimalist": 0.82, "classic": 0.72, "elegant": 0.45, "romantic": 0.62, "streetwear": 0.80, "sporty": 0.78, "bohemian": 0.72, "edgy": 0.60, "preppy": 0.70 },
+        "minimalist": { "casual": 0.82, "minimalist": 1.00, "classic": 0.88, "elegant": 0.80, "romantic": 0.58, "streetwear": 0.65, "sporty": 0.55, "bohemian": 0.48, "edgy": 0.65, "preppy": 0.72 },
+        "classic":    { "casual": 0.72, "minimalist": 0.88, "classic": 1.00, "elegant": 0.88, "romantic": 0.70, "streetwear": 0.38, "sporty": 0.30, "bohemian": 0.42, "edgy": 0.42, "preppy": 0.85 },
+        "elegant":    { "casual": 0.45, "minimalist": 0.80, "classic": 0.88, "elegant": 1.00, "romantic": 0.80, "streetwear": 0.25, "sporty": 0.15, "bohemian": 0.45, "edgy": 0.52, "preppy": 0.72 },
+        "romantic":   { "casual": 0.62, "minimalist": 0.58, "classic": 0.70, "elegant": 0.80, "romantic": 1.00, "streetwear": 0.30, "sporty": 0.22, "bohemian": 0.80, "edgy": 0.38, "preppy": 0.70 },
+        "streetwear": { "casual": 0.80, "minimalist": 0.65, "classic": 0.38, "elegant": 0.25, "romantic": 0.30, "streetwear": 1.00, "sporty": 0.85, "bohemian": 0.45, "edgy": 0.82, "preppy": 0.42 },
+        "sporty":     { "casual": 0.78, "minimalist": 0.55, "classic": 0.30, "elegant": 0.15, "romantic": 0.22, "streetwear": 0.85, "sporty": 1.00, "bohemian": 0.30, "edgy": 0.48, "preppy": 0.40 },
+        "bohemian":   { "casual": 0.72, "minimalist": 0.48, "classic": 0.42, "elegant": 0.45, "romantic": 0.80, "streetwear": 0.45, "sporty": 0.30, "bohemian": 1.00, "edgy": 0.50, "preppy": 0.45 },
+        "edgy":       { "casual": 0.60, "minimalist": 0.65, "classic": 0.42, "elegant": 0.52, "romantic": 0.38, "streetwear": 0.82, "sporty": 0.48, "bohemian": 0.50, "edgy": 1.00, "preppy": 0.38 },
+        "preppy":     { "casual": 0.70, "minimalist": 0.72, "classic": 0.85, "elegant": 0.72, "romantic": 0.70, "streetwear": 0.42, "sporty": 0.40, "bohemian": 0.45, "edgy": 0.38, "preppy": 1.00 }
+      },
+      "subWeights": {
+        "withDesiredStyle": { "internal": 0.55, "desired": 0.35, "texturePattern": 0.1 },
+        "withoutDesiredStyle": { "internal": 0.85, "texturePattern": 0.15 }
+      },
+      "solidPatternKeywords": ["liso", "lisa", "solid", "plain", "sin estampado", "ninguno"],
+      "sportyMaterials": ["licra", "lycra", "neopreno", "neoprene", "dry-fit", "transpirable", "malla deportiva", "elastano deportivo"],
+      "formalMaterials": ["seda", "silk", "saten", "satén", "satin", "terciopelo", "velvet", "encaje", "lace", "organza", "gasa"]
+    },
+    "occasion": {
+      "broadOccasions": ["daily", "travel"],
+      "styleOccasionMatrix": {
+        "casual":     { "daily": 0.95, "work_study": 0.75, "formal_events": 0.25, "parties": 0.55, "dates": 0.68, "sports": 0.60, "travel": 0.95 },
+        "minimalist": { "daily": 0.88, "work_study": 0.92, "formal_events": 0.78, "parties": 0.72, "dates": 0.82, "sports": 0.42, "travel": 0.85 },
+        "classic":    { "daily": 0.80, "work_study": 0.95, "formal_events": 0.88, "parties": 0.68, "dates": 0.82, "sports": 0.20, "travel": 0.75 },
+        "elegant":    { "daily": 0.45, "work_study": 0.78, "formal_events": 0.98, "parties": 0.90, "dates": 0.92, "sports": 0.10, "travel": 0.35 },
+        "romantic":   { "daily": 0.68, "work_study": 0.62, "formal_events": 0.82, "parties": 0.80, "dates": 0.92, "sports": 0.15, "travel": 0.55 },
+        "streetwear": { "daily": 0.88, "work_study": 0.55, "formal_events": 0.18, "parties": 0.78, "dates": 0.65, "sports": 0.70, "travel": 0.85 },
+        "sporty":     { "daily": 0.75, "work_study": 0.35, "formal_events": 0.10, "parties": 0.22, "dates": 0.28, "sports": 0.98, "travel": 0.88 },
+        "bohemian":   { "daily": 0.80, "work_study": 0.50, "formal_events": 0.40, "parties": 0.68, "dates": 0.78, "sports": 0.22, "travel": 0.82 },
+        "edgy":       { "daily": 0.68, "work_study": 0.42, "formal_events": 0.42, "parties": 0.90, "dates": 0.78, "sports": 0.32, "travel": 0.65 },
+        "preppy":     { "daily": 0.78, "work_study": 0.88, "formal_events": 0.72, "parties": 0.60, "dates": 0.78, "sports": 0.32, "travel": 0.72 }
+      },
+      "categoryAdjustmentWeight": 0.15
+    },
+    "weather": {
+      "temperatureBands": {
+        "coldMax": 14,
+        "coolMax": 19,
+        "mildMax": 25,
+        "hotMin": 26
+      },
+      "seasonAffinitiesByBand": {
+        "cold":           { "winter": 1.00, "autumn": 0.78, "all_season": 0.68, "spring": 0.35, "summer": 0.12 },
+        "cool_rain_wind": { "autumn": 0.95, "spring": 0.85, "all_season": 0.85, "winter": 0.70, "summer": 0.30 },
+        "mild":           { "spring": 0.95, "all_season": 0.95, "autumn": 0.80, "summer": 0.75, "winter": 0.30 },
+        "hot":            { "summer": 1.00, "spring": 0.78, "all_season": 0.68, "autumn": 0.32, "winter": 0.10 }
+      },
+      "subWeights": {
+        "seasons": 0.5,
+        "layers": 0.35,
+        "materialInsulation": 0.15
+      },
+      "materialInsulationKeywords": {
+        "light": ["lino", "linen", "gasa", "chiffon", "seda", "silk", "viscosa", "rayon", "algodon ligero", "algodón ligero", "malla", "transpirable"],
+        "medium": ["algodon", "algodón", "cotton", "denim", "mezclilla", "gabardina", "poliester", "poliéster", "polyester", "punto fino", "crepe", "sarga"],
+        "warm": ["lana", "wool", "cachemir", "cashmere", "pano", "paño", "franela", "flannel", "pana", "corduroy", "polar", "fleece", "cuero", "leather", "impermeable", "waterproof", "plumon", "plumón", "tweed", "grueso"]
+      }
+    },
+    "preferences": {
+      "desiredFeelingsToStyles": {
+        "elegant_sophisticated": ["elegant", "classic", "minimalist"],
+        "comfortable_relaxed": ["casual", "sporty", "bohemian"],
+        "confident_authentic": ["classic", "edgy", "minimalist"],
+        "creative_original": ["bohemian", "edgy", "streetwear"],
+        "modern_trendy": ["minimalist", "streetwear", "edgy"],
+        "classic_timeless": ["classic", "minimalist", "preppy"],
+        "feminine_delicate": ["romantic", "elegant", "bohemian"],
+        "bold_striking": ["edgy", "streetwear", "elegant"]
+      },
+      "comfortHighStyles": ["casual", "sporty", "minimalist", "bohemian"],
+      "comfortRigidStyles": ["elegant"]
+    }
+  }
+}

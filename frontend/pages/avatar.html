@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Avatar — ClawSET</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:opsz,wght@5..1200,500;5..1200,600;5..1200,700&family=Source+Code+Pro:wght@500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+    <link rel="stylesheet" href="/assets/css/avatar.css" />
+  </head>
+  <body class="auth-checking">
+    <header id="app-header"></header>
+
+    <main id="avatar-page-root" class="app-main stack-lg">
+      <section class="page-header" style="margin-bottom: 0;">
+        <div class="page-header-copy">
+          <span class="eyebrow">
+            <span class="material-symbols-outlined" aria-hidden="true">accessibility_new</span>
+            Visualización opcional
+          </span>
+          <h1>Mi Avatar</h1>
+          <p class="text-muted">
+            Configura un avatar paramétrico 2D o utiliza el maniquí genérico neutro, previsualiza
+            tus outfits guardados y registra medidas corporales privadas solo si lo deseas.
+          </p>
+        </div>
+        <div class="page-header-actions">
+          <a class="btn btn-outline" href="/pages/profile.html">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            Volver a mi perfil
+          </a>
+        </div>
+      </section>
+
+      <div id="avatar-global-alert" class="alert alert-error" role="alert" hidden></div>
+
+      <!-- Navegación de las 4 secciones de Mi Avatar -->
+      <div class="tabs-bar avatar-tabs-bar" role="tablist" aria-label="Secciones de Mi Avatar">
+        <button
+          id="tab-btn-vista"
+          class="tab-btn is-active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-tab="vista"
+        >
+          Vista y previsualización
+        </button>
+        <button
+          id="tab-btn-personalizar"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="personalizar"
+        >
+          Personalizar avatar
+        </button>
+        <button
+          id="tab-btn-maniqui"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="maniqui"
+        >
+          Maniquí genérico
+        </button>
+        <button
+          id="tab-btn-medidas"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="medidas"
+        >
+          Medidas corporales
+        </button>
+      </div>
+
+      <!-- ================================================================
+           SECCIÓN A: VISTA Y PREVISUALIZACIÓN EDITORIAL 2D DE OUTFITS
+           ================================================================ -->
+      <section id="panel-vista" class="stack-lg" role="tabpanel" aria-labelledby="tab-btn-vista">
+        <div class="avatar-preview-grid">
+          <!-- Escenario central del avatar/maniquí -->
+          <article class="avatar-stage-card">
+            <div class="avatar-status-row">
+              <span id="overview-type-badge" class="badge badge-neutral">Maniquí genérico</span>
+              <span id="overview-updated-at" class="text-xs text-subtle">Sin personalización guardada</span>
+            </div>
+
+            <div id="overview-svg-stage" class="avatar-stage-canvas" aria-live="polite"></div>
+
+            <div id="overview-outfit-palette" class="avatar-outfit-palette" hidden></div>
+
+            <div class="row-wrap" style="justify-content: center;">
+              <button id="btn-go-customize" type="button" class="btn btn-primary btn-sm">
+                <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+                Personalizar avatar
+              </button>
+              <button id="btn-quick-generic" type="button" class="btn btn-outline btn-sm" hidden>
+                <span class="material-symbols-outlined" aria-hidden="true">checkroom</span>
+                Volver al maniquí genérico
+              </button>
+              <button id="btn-scroll-preview" type="button" class="btn btn-secondary btn-sm">
+                <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+                Previsualizar outfits
+              </button>
+            </div>
+          </article>
+
+          <!-- Panel derecho: resumen actual + selector y tarjetas de outfit 2D -->
+          <div class="stack-md">
+            <article class="card stack-sm">
+              <div class="row-between">
+                <div class="stack-sm" style="gap: 0.15rem;">
+                  <span class="eyebrow">Configuración actual</span>
+                  <h2 id="overview-heading" style="font-size: 1.35rem;">Maniquí genérico neutro</h2>
+                </div>
+                <button id="btn-go-measurements" type="button" class="btn btn-ghost btn-sm">
+                  Medidas privadas
+                </button>
+              </div>
+              <p id="overview-description" class="text-sm text-muted">
+                Estás utilizando el maniquí neutro de ClawSET. No requiere datos personales ni
+                corporales.
+              </p>
+              <div id="overview-attributes-summary" class="avatar-summary-list"></div>
+            </article>
+
+            <!-- Previsualización editorial 2D de outfits guardados -->
+            <article id="outfit-preview-card" class="card stack-md">
+              <div class="row-between">
+                <div class="stack-sm" style="gap: 0.15rem;">
+                  <span class="eyebrow">Previsualización editorial 2D</span>
+                  <h2 style="font-size: 1.35rem;">Visualizar un outfit guardado</h2>
+                </div>
+                <a class="btn btn-ghost btn-sm" href="/pages/outfits.html">Ir a Mis outfits</a>
+              </div>
+
+              <div class="avatar-disclaimer-box" role="note">
+                <span class="material-symbols-outlined" aria-hidden="true" style="color: var(--color-primary); flex-shrink: 0;">info</span>
+                <p id="preview-2d-disclaimer" style="margin: 0;">
+                  Previsualización referencial 2D. No representa una prueba virtual ni una
+                  simulación real de cómo quedaría la ropa sobre el cuerpo.
+                </p>
+              </div>
+
+              <div id="outfit-preview-alert" class="alert alert-error" role="alert" hidden></div>
+
+              <!-- Controles de selección de outfit -->
+              <div id="outfit-preview-controls" class="stack-sm" hidden>
+                <div class="form-grid-2" style="align-items: end;">
+                  <div class="field">
+                    <label class="field-label" for="preview-outfit-select">
+                      <span>Seleccionar outfit guardado</span>
+                    </label>
+                    <select id="preview-outfit-select" class="field-select"></select>
+                  </div>
+                  <div class="row-wrap" style="align-items: center; min-height: 44px;">
+                    <label class="row-wrap" style="gap: 0.45rem; cursor: pointer; font-size: var(--text-sm);">
+                      <input id="preview-favorites-only" type="checkbox" />
+                      <span>Mostrar solo favoritos</span>
+                    </label>
+                    <button id="btn-clear-preview-outfit" type="button" class="btn btn-ghost btn-sm" hidden>
+                      Quitar previsualización
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Estado cargando -->
+              <div id="outfit-preview-loading" class="text-sm text-muted" hidden>
+                Cargando tus outfits guardados...
+              </div>
+
+              <!-- Estado vacío -->
+              <div id="outfit-preview-empty" class="empty-state" hidden>
+                <div class="empty-state-icon">
+                  <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+                </div>
+                <h3>Todavía no tienes outfits guardados</h3>
+                <p class="text-sm text-muted">
+                  Genera combinaciones con el estilista o explora tu historial para ver sus prendas
+                  y colores de referencia junto a tu avatar o maniquí.
+                </p>
+                <div class="row-wrap" style="justify-content: center;">
+                  <a class="btn btn-primary btn-sm" href="/pages/outfits.html">Ir a Mis outfits</a>
+                  <a class="btn btn-outline btn-sm" href="/pages/stylist.html">Pedir outfit al estilista</a>
+                </div>
+              </div>
+
+              <!-- Metadatos + tarjetas de elementos del outfit seleccionado -->
+              <div id="outfit-preview-detail" class="stack-md" hidden>
+                <div class="row-between">
+                  <div class="stack-sm" style="gap: 0.2rem;">
+                    <h3 id="preview-outfit-name" style="font-size: 1.15rem;">Outfit</h3>
+                    <div id="preview-outfit-meta" class="row-wrap" style="gap: 0.4rem;"></div>
+                  </div>
+                  <a id="preview-outfit-detail-link" class="btn btn-outline btn-sm" href="/pages/outfits.html">
+                    Ver detalle completo
+                  </a>
+                </div>
+
+                <div id="preview-outfit-elements" class="avatar-outfit-elements-grid"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECCIÓN B: PERSONALIZAR AVATAR PARAMÉTRICO 2D
+           ================================================================ -->
+      <section id="panel-personalizar" class="stack-md" role="tabpanel" aria-labelledby="tab-btn-personalizar" hidden>
+        <div class="avatar-customizer-grid">
+          <aside class="avatar-stage-card avatar-sticky-preview">
+            <div class="avatar-status-row">
+              <span class="badge badge-primary">Vista previa en vivo</span>
+            </div>
+            <div id="customizer-svg-stage" class="avatar-stage-canvas" aria-live="polite"></div>
+            <p class="text-xs text-muted text-center" style="max-width: 28ch;">
+              Los cambios se reflejan al instante aquí. Pulsa <strong>Guardar avatar personalizado</strong>
+              cuando estés conforme.
+            </p>
+          </aside>
+
+          <article class="card stack-lg">
+            <div class="stack-sm" style="gap: 0.2rem;">
+              <span class="eyebrow">Estudio visual 2D</span>
+              <h2>Personalizar avatar</h2>
+              <p class="text-sm text-muted">
+                Todos los rasgos son opcionales individualmente; basta elegir al menos un atributo
+                para guardar tu avatar personalizado. Vuelve a pulsar una opción activa para dejarla
+                sin especificar.
+              </p>
+            </div>
+
+            <div id="customizer-alert" class="alert alert-error" role="alert" hidden></div>
+
+            <form id="avatar-customizer-form" class="stack-md" novalidate>
+              <!-- Tono de piel -->
+              <div class="field avatar-control-section">
+                <div class="field-label">
+                  <span>Tono de piel</span>
+                  <span id="customizer-skin-label" class="text-xs text-subtle">Sin especificar</span>
+                </div>
+                <div id="ctrl-skinTone" class="avatar-swatch-group" role="group" aria-label="Tono de piel"></div>
+                <span class="field-error" data-error-for="skinTone"></span>
+              </div>
+
+              <!-- Peinado -->
+              <div class="field avatar-control-section">
+                <div class="field-label">
+                  <span>Peinado</span>
+                  <span id="customizer-hairstyle-label" class="text-xs text-subtle">Sin especificar</span>
+                </div>
+                <div id="ctrl-hairStyle" class="chip-group" role="group" aria-label="Peinado"></div>
+                <span class="field-error" data-error-for="hairStyle"></span>
+              </div>
+
+              <!-- Color de cabello -->
+              <div class="field avatar-control-section">
+                <div class="field-label">
+                  <span>Color de cabello</span>
+                  <span id="customizer-haircolor-label" class="text-xs text-subtle">Sin especificar</span>
+                </div>
+                <div id="ctrl-hairColor" class="avatar-swatch-group" role="group" aria-label="Color de cabello"></div>
+                <span class="field-error" data-error-for="hairColor"></span>
+              </div>
+
+              <!-- Forma del rostro -->
+              <div class="field avatar-control-section">
+                <div class="field-label">
+                  <span>Forma del rostro</span>
+                  <span id="customizer-face-label" class="text-xs text-subtle">Sin especificar</span>
+                </div>
+                <div id="ctrl-faceShape" class="chip-group" role="group" aria-label="Forma del rostro"></div>
+                <span class="field-error" data-error-for="faceShape"></span>
+              </div>
+
+              <!-- Proporciones corporales -->
+              <div class="field avatar-control-section">
+                <div class="field-label">
+                  <span>Proporciones visuales</span>
+                  <span id="customizer-proportions-label" class="text-xs text-subtle">Sin especificar</span>
+                </div>
+                <div id="ctrl-bodyProportions" class="chip-group" role="group" aria-label="Proporciones visuales"></div>
+                <span class="field-error" data-error-for="bodyProportions"></span>
+              </div>
+
+              <!-- Altura aproximada del avatar -->
+              <div class="field avatar-control-section">
+                <div class="field-label">
+                  <span>Altura aproximada del avatar (solo visual)</span>
+                  <span id="customizer-height-label" class="text-xs text-subtle">Sin especificar</span>
+                </div>
+                <div id="ctrl-approximateHeight" class="chip-group" role="group" aria-label="Altura aproximada del avatar"></div>
+                <span class="field-hint">
+                  Esta escala afecta únicamente al dibujo 2D y es independiente de tu altura corporal
+                  en centímetros.
+                </span>
+                <span class="field-error" data-error-for="approximateHeight"></span>
+              </div>
+
+              <!-- Accesorios -->
+              <div class="field avatar-control-section">
+                <div class="field-label">
+                  <span>Accesorios del avatar</span>
+                  <span id="customizer-accessories-count" class="font-mono text-xs text-subtle">0 / 3</span>
+                </div>
+                <div id="ctrl-accessories" class="chip-group" role="group" aria-label="Accesorios del avatar"></div>
+                <span class="field-hint">Puedes combinar hasta 3 accesorios sin repetir.</span>
+                <span class="field-error" data-error-for="accessories"></span>
+              </div>
+
+              <div class="row-between" style="padding-top: var(--space-2);">
+                <button id="btn-reset-customizer-draft" type="button" class="btn btn-ghost">
+                  Limpiar selección
+                </button>
+                <button id="btn-save-custom-avatar" type="submit" class="btn btn-primary btn-lg">
+                  Guardar avatar personalizado
+                </button>
+              </div>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECCIÓN C: MANIQUÍ GENÉRICO NEUTRO
+           ================================================================ -->
+      <section id="panel-maniqui" class="card stack-lg" role="tabpanel" aria-labelledby="tab-btn-maniqui" hidden>
+        <div class="avatar-mannequin-grid">
+          <div class="avatar-stage-card">
+            <span class="badge badge-neutral">Maniquí genérico</span>
+            <div id="mannequin-svg-stage" class="avatar-stage-canvas avatar-stage-canvas--compact"></div>
+          </div>
+
+          <div class="stack-md">
+            <div class="stack-sm" style="gap: 0.25rem;">
+              <span class="eyebrow">Opción neutra sin datos personales</span>
+              <h2>Usar maniquí genérico</h2>
+              <p class="text-sm text-muted">
+                El maniquí genérico ofrece una silueta editorial neutra que no requiere tono de
+                piel, peinado ni proporciones personalizadas. Puedes activarlo en cualquier momento.
+              </p>
+            </div>
+
+            <div id="mannequin-alert" class="alert alert-error" role="alert" hidden></div>
+
+            <div id="mannequin-status-note" class="alert alert-info">
+              <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+              <span id="mannequin-status-text">
+                Actualmente estás utilizando el maniquí genérico neutro.
+              </span>
+            </div>
+
+            <div class="row-wrap">
+              <button id="btn-activate-generic" type="button" class="btn btn-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">checkroom</span>
+                Usar maniquí genérico
+              </button>
+              <button id="btn-delete-avatar-customization" type="button" class="btn btn-danger-tonal" hidden>
+                <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
+                Eliminar configuración guardada
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECCIÓN D: MEDIDAS CORPORALES PRIVADAS (OPCIONALES)
+           ================================================================ -->
+      <section id="panel-medidas" class="card stack-lg" role="tabpanel" aria-labelledby="tab-btn-medidas" hidden>
+        <div class="row-between">
+          <div class="stack-sm" style="gap: 0.25rem;">
+            <span class="eyebrow">Datos privados opcionales</span>
+            <h2>Medidas corporales</h2>
+            <p class="text-sm text-muted">
+              Todos los campos son completamente opcionales. Puedes guardar solo las medidas que
+              desees, quitar cualquier dato de forma individual o eliminarlas todas en cualquier
+              momento.
+            </p>
+          </div>
+          <span id="measurements-updated-badge" class="badge badge-neutral">Sin medidas guardadas</span>
+        </div>
+
+        <div class="alert alert-info">
+          <span class="material-symbols-outlined" aria-hidden="true" style="color: var(--color-primary);">lock</span>
+          <span>
+            Tus medidas corporales son privadas, no son obligatorias para usar ClawSET y no se
+            envían a servicios externos ni al almacenamiento local del navegador.
+          </span>
+        </div>
+
+        <div id="measurements-alert" class="alert alert-error" role="alert" hidden></div>
+
+        <form id="measurements-form" class="stack-lg" novalidate>
+          <div id="measurements-fields-grid" class="measurements-grid"></div>
+
+          <div class="row-between">
+            <button id="btn-open-delete-measurements" type="button" class="btn btn-danger-tonal" hidden>
+              <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+              Eliminar todas las medidas
+            </button>
+            <button id="btn-save-measurements" type="submit" class="btn btn-primary btn-lg">
+              Guardar medidas
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Modal de confirmación: volver al maniquí genérico / eliminar personalización -->
+    <div id="confirm-generic-modal" class="modal-backdrop" hidden>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-generic-title">
+        <div class="modal-header">
+          <h3 id="confirm-generic-title">Volver al maniquí genérico</h3>
+          <button type="button" class="btn btn-ghost btn-sm" data-modal-close aria-label="Cerrar diálogo">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <p id="confirm-generic-message" class="text-sm text-muted">
+          Esta acción limpiará los atributos de tu avatar personalizado y mostrará el maniquí
+          genérico neutro. Podrás volver a personalizarlo cuando quieras.
+        </p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-modal-close>Cancelar</button>
+          <button id="btn-confirm-generic-action" type="button" class="btn btn-primary">
+            Confirmar cambio
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de confirmación: eliminar todas las medidas corporales -->
+    <div id="confirm-delete-measurements-modal" class="modal-backdrop" hidden>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-delete-meas-title">
+        <div class="modal-header">
+          <h3 id="confirm-delete-meas-title" style="color: var(--color-error);">
+            Eliminar todas las medidas corporales
+          </h3>
+          <button type="button" class="btn btn-ghost btn-sm" data-modal-close aria-label="Cerrar diálogo">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <p class="text-sm text-muted">
+          Se eliminarán todos los valores de medidas corporales guardados en tu cuenta. Esta acción
+          no afecta tu perfil de estilo, tu armario ni tus outfits.
+        </p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-modal-close>Cancelar</button>
+          <button id="btn-confirm-delete-measurements" type="button" class="btn btn-danger">
+            Eliminar medidas
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav id="mobile-dock"></nav>
+
+    <script type="module" src="/assets/js/pages/avatar.page.js"></script>
+  </body>
+</html>

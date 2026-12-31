@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Configura tu estilo — ClawSET</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:opsz,wght@5..1200,500;5..1200,600;5..1200,700&family=Source+Code+Pro:wght@500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+  </head>
+  <body class="auth-checking">
+    <div class="onboarding-shell">
+      <header class="public-topbar">
+        <a class="brand-link" href="/pages/dashboard.html">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>ClawSET</span>
+        </a>
+        <span id="onboarding-step-badge" class="badge badge-primary">Paso 1 de 4</span>
+      </header>
+
+      <main class="onboarding-main">
+        <div id="onboarding-alert" class="alert alert-error" role="alert" hidden style="margin-bottom: var(--space-5);"></div>
+
+        <!-- Paso 1: Bienvenida al onboarding -->
+        <section id="step-welcome" class="card-elevated stack-lg">
+          <div class="stack-sm">
+            <span class="eyebrow">
+              <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+              Bienvenida a ClawSET
+            </span>
+            <h1 id="welcome-heading">¡Hola! Vamos a conocer tu estilo.</h1>
+            <p class="text-muted">
+              Este breve cuestionario de 11 preguntas construye tu perfil inicial de estilo y tus
+              preferencias declaradas. Solo tu estilo principal es obligatorio; el resto de
+              preguntas son opcionales y podrás actualizarlas cuando quieras.
+            </p>
+          </div>
+
+          <div class="card-tonal stack-sm">
+            <h3 style="font-size: 1.05rem;">¿Qué definiremos ahora?</h3>
+            <p class="text-sm text-muted">
+              Estilo principal y secundarios, sensaciones deseadas al vestir, colores favoritos y
+              evitados, nivel de comodidad, cortes preferidos, ocasiones frecuentes y tu objetivo de
+              estilo.
+            </p>
+          </div>
+
+          <div class="row-between">
+            <button id="btn-skip-onboarding" type="button" class="btn btn-ghost">
+              Omitir por ahora
+            </button>
+            <button id="btn-start-questionnaire" type="button" class="btn btn-primary btn-lg">
+              Comenzar cuestionario
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Paso 2: Cuestionario dinámico (11 preguntas desde API) -->
+        <section id="step-questionnaire" class="card-elevated stack-md" hidden>
+          <div class="stack-sm">
+            <div class="row-between">
+              <span id="q-counter" class="eyebrow font-mono">Pregunta 1 de 11</span>
+              <button id="btn-skip-from-quiz" type="button" class="btn btn-ghost btn-sm">
+                Omitir por ahora
+              </button>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="q-progressbar">
+              <div id="q-progress-fill" class="progress-fill" style="width: 9%;"></div>
+            </div>
+          </div>
+
+          <div id="q-container" class="stack-md"></div>
+
+          <div id="q-inline-error" class="alert alert-error" role="alert" hidden></div>
+
+          <div class="divider"></div>
+
+          <div class="row-between">
+            <button id="btn-q-prev" type="button" class="btn btn-outline">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+              Anterior
+            </button>
+
+            <div class="row-wrap">
+              <button id="btn-q-next" type="button" class="btn btn-primary">
+                Siguiente
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button id="btn-q-submit" type="button" class="btn btn-primary" hidden>
+                Guardar perfil de estilo
+                <span class="material-symbols-outlined" aria-hidden="true">check</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Paso 3: Resumen real del perfil guardado -->
+        <section id="step-summary" class="card-elevated stack-lg" hidden>
+          <div class="stack-sm">
+            <span class="eyebrow">
+              <span class="material-symbols-outlined" aria-hidden="true">style</span>
+              Perfil guardado
+            </span>
+            <h2>Resumen de tu perfil de estilo</h2>
+            <p class="text-muted">
+              Esta es la información que quedó registrada en tu perfil a partir de tus respuestas.
+            </p>
+          </div>
+
+          <div id="summary-content" class="stack-md"></div>
+
+          <div class="row-between">
+            <a class="btn btn-outline" href="/pages/profile.html#preferencias">
+              Ajustar preferencias
+            </a>
+            <button id="btn-to-complete" type="button" class="btn btn-primary btn-lg">
+              Continuar
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Paso 4: Confirmación de finalización -->
+        <section id="step-complete" class="card-lavender stack-lg" hidden style="text-align: center; align-items: center;">
+          <div class="empty-state-icon" style="width: 72px; height: 72px;">
+            <span class="material-symbols-outlined icon-filled" style="font-size: 2rem;" aria-hidden="true">check_circle</span>
+          </div>
+          <div class="stack-sm" style="max-width: 52ch;">
+            <h2>¡Tu perfil de estilo está listo!</h2>
+            <p class="text-muted">
+              Ya puedes explorar tu panel principal o comenzar a registrar tus primeras prendas en
+              tu armario digital privado.
+            </p>
+          </div>
+          <div class="row-wrap" style="justify-content: center;">
+            <a class="btn btn-primary btn-lg" href="/pages/garment-form.html">
+              <span class="material-symbols-outlined" aria-hidden="true">add_a_photo</span>
+              Agregar mi primera prenda
+            </a>
+            <a class="btn btn-outline btn-lg" href="/pages/dashboard.html">
+              Ir al inicio
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/assets/js/pages/onboarding.page.js"></script>
+  </body>
+</html>

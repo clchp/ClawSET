@@ -1,0 +1,265 @@
+/* ==========================================================================
+   ClawSET — Estilos modulares para M7 (Mi Avatar y Medidas Corporales)
+   Identidad visual: Editorial Lavender (reutiliza tokens.css y components.css)
+   ========================================================================== */
+
+.avatar-stage-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  background: linear-gradient(180deg, var(--color-surface-lowest) 0%, var(--color-surface-low) 100%);
+  border: 1px solid var(--color-ghost-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+}
+
+.avatar-stage-canvas {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 260 / 440;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-figure-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.avatar-stage-canvas--compact {
+  max-width: 210px;
+}
+
+.avatar-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.avatar-summary-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* Swatches visuales para tono de piel y color de cabello */
+.avatar-swatch-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.avatar-swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.4rem 0.85rem 0.4rem 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-outline-variant);
+  background: var(--color-surface-lowest);
+  color: var(--color-on-surface);
+  font-size: var(--text-xs);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.avatar-swatch-btn:hover {
+  border-color: var(--color-primary-container);
+  background: var(--color-surface-low);
+}
+
+.avatar-swatch-btn.is-selected {
+  border-color: var(--color-primary);
+  background: var(--color-secondary-container);
+  color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(98, 70, 141, 0.16);
+}
+
+.avatar-swatch-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(29, 27, 32, 0.22);
+  flex-shrink: 0;
+}
+
+.avatar-customizer-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.avatar-sticky-preview {
+  position: sticky;
+  top: calc(var(--topbar-height) + var(--space-4));
+}
+
+.avatar-control-section {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-ghost-border);
+}
+
+.avatar-control-section:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Previsualización editorial 2D de outfits */
+.avatar-preview-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.avatar-outfit-palette {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.avatar-outfit-elements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: var(--space-4);
+}
+
+.avatar-outfit-element-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-lowest);
+  border: 1px solid var(--color-ghost-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+}
+
+.avatar-outfit-element-body {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.avatar-outfit-element-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-on-surface);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.avatar-disclaimer-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container);
+  border: 1px solid var(--color-ghost-border);
+  color: var(--color-on-surface-variant);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+/* Medidas corporales privadas */
+.measurements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.measurement-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.measurement-input-row .field-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.measurement-unit-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 44px;
+  padding: 0 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  flex-shrink: 0;
+}
+
+.measurement-clear-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.65rem;
+  flex-shrink: 0;
+}
+
+.avatar-mannequin-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .avatar-customizer-grid,
+  .avatar-preview-grid,
+  .avatar-mannequin-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .avatar-sticky-preview {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .avatar-tabs-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: var(--radius-lg);
+    padding: 0.4rem;
+    gap: 0.35rem;
+  }
+
+  .avatar-tabs-bar .tab-btn {
+    border-radius: var(--radius-md);
+    padding: 0.55rem 0.65rem;
+    font-size: var(--text-xs);
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .measurements-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .avatar-stage-card {
+    padding: var(--space-4);
+  }
+
+  .avatar-outfit-elements-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+}

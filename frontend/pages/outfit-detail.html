@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalle del outfit — ClawSET</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:opsz,wght@5..1200,500;5..1200,600;5..1200,700&family=Source+Code+Pro:wght@500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+  </head>
+  <body class="auth-checking">
+    <header id="app-header"></header>
+
+    <main class="app-main stack-lg">
+      <div class="row-between">
+        <a id="outfit-back-link" class="text-sm text-muted row-wrap" style="gap: 0.35rem;" href="/pages/outfits.html">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span id="outfit-back-label">Volver a Mis outfits</span>
+        </a>
+      </div>
+
+      <div id="outfit-action-alert" class="alert alert-error" role="alert" hidden></div>
+
+      <section id="outfit-error-state" class="empty-state" hidden>
+        <div class="empty-state-icon">
+          <span class="material-symbols-outlined" style="font-size: 1.9rem;" aria-hidden="true">search_off</span>
+        </div>
+        <h2 id="outfit-error-title">Outfit no encontrado</h2>
+        <p id="outfit-error-message" class="text-muted">
+          No pudimos cargar este outfit o no pertenece a tu cuenta.
+        </p>
+        <a class="btn btn-primary" href="/pages/outfits.html">Ir a Mis outfits</a>
+      </section>
+
+      <section id="outfit-detail-content" class="stack-lg" hidden>
+        <article class="card-lavender stack-md">
+          <div class="row-between" style="align-items: flex-start; flex-wrap: wrap; gap: var(--space-4);">
+            <div class="stack-sm">
+              <div class="row-wrap" style="gap: 0.5rem;">
+                <span id="outfit-version-badge" class="badge badge-primary">Versión 1 · Vigente</span>
+                <span id="outfit-occasion-badge" class="badge badge-neutral" hidden>Ocasión</span>
+                <span class="badge badge-neutral">Generado por el estilista</span>
+                <span id="outfit-compatibility-badge" class="badge badge-neutral">Compatibilidad no disponible</span>
+              </div>
+              <h1 id="outfit-name">Outfit</h1>
+              <p id="outfit-generated-at" class="text-sm text-muted"></p>
+            </div>
+
+            <div class="row-wrap" style="gap: 0.5rem;">
+              <button id="btn-toggle-favorite" type="button" class="btn btn-outline">
+                <span class="material-symbols-outlined" aria-hidden="true">favorite_border</span>
+                <span>Guardar favorito</span>
+              </button>
+              <a id="btn-edit-outfit" class="btn btn-secondary" href="/pages/outfit-edit.html">
+                <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                <span>Editar (nueva versión)</span>
+              </a>
+              <button id="btn-rate-outfit" type="button" class="btn btn-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">star</span>
+                <span>Calificar outfit</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="outfit-explanation-box" class="card stack-sm" style="padding: var(--space-4);" hidden>
+            <span class="eyebrow">¿Por qué te sugerimos esta combinación?</span>
+            <p id="outfit-explanation-text" class="text-sm text-muted" style="margin: 0; line-height: 1.55;"></p>
+          </div>
+        </article>
+
+        <!-- Composición -->
+        <section class="stack-md">
+          <div class="row-between">
+            <div class="stack-sm" style="gap: 0.15rem;">
+              <span class="eyebrow">Composición del outfit</span>
+              <h2>Prendas incluidas</h2>
+            </div>
+            <span id="outfit-elements-count" class="badge badge-neutral font-mono">0 prendas</span>
+          </div>
+
+          <div id="outfit-elements-grid" class="garment-grid"></div>
+        </section>
+
+        <!-- Valoración vigente de esta versión + Historial de versiones de la cadena -->
+        <section class="bento-grid">
+          <article class="card span-6 stack-md">
+            <div class="row-between">
+              <div class="stack-sm" style="gap: 0.15rem;">
+                <span class="eyebrow">Tu valoración de esta versión</span>
+                <h3>Calificación</h3>
+              </div>
+              <button id="btn-rate-outfit-inline" type="button" class="btn btn-outline btn-sm">
+                Calificar
+              </button>
+            </div>
+            <div id="outfit-rating-summary" class="stack-sm"></div>
+          </article>
+
+          <article class="card-tonal span-6 stack-md">
+            <div class="row-between">
+              <div class="stack-sm" style="gap: 0.15rem;">
+                <span class="eyebrow">Trazabilidad inmutable</span>
+                <h3>Versiones de esta cadena</h3>
+              </div>
+              <span id="outfit-versions-count" class="badge badge-neutral font-mono">1 versión</span>
+            </div>
+            <div id="outfit-versions-list" class="stack-sm"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <nav id="mobile-dock"></nav>
+
+    <script type="module" src="/assets/js/pages/outfitDetail.page.js"></script>
+  </body>
+</html>

@@ -1,0 +1,115 @@
+/* ==========================================================================
+   ClawSET — Editorial Lavender Design System Tokens
+   Fiel al proyecto Stitch "ClawSET AI Stylist Dashboard" (DESIGN.md)
+   ========================================================================== */
+
+:root {
+  /* Core Brand & Accents */
+  --color-primary: #62468d;
+  --color-primary-hover: #533a7a;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #7b5ea7;
+  --color-on-primary-container: #f6ebff;
+
+  --color-secondary: #665977;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #ead9fd;
+  --color-on-secondary-container: #4e4260;
+
+  --color-tertiary: #636100;
+  --color-tertiary-container: #f0edcc;
+  --color-on-tertiary-container: #3d3b00;
+
+  /* Semantic Status */
+  --color-success: #246a49;
+  --color-success-container: #dff5e8;
+  --color-on-success-container: #14432d;
+
+  --color-warning: #8a5a00;
+  --color-warning-container: #fff0cf;
+  --color-on-warning-container: #563600;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Tonal Surfaces (Light Theme — Editorial Lavender) */
+  --color-bg: #fef7fe;
+  --color-surface: #fef7fe;
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #f8f1f9;
+  --color-surface-container: #f3ecf3;
+  --color-surface-high: #ede6ed;
+  --color-surface-variant: #e8dfed;
+
+  /* Ink & Borders */
+  --color-on-surface: #1d1b20;
+  --color-on-surface-variant: #4a454f;
+  --color-outline: #7b7581;
+  --color-outline-variant: #ccc4d1;
+  --color-ghost-border: rgba(204, 196, 209, 0.55);
+  --color-ghost-border-strong: rgba(123, 117, 129, 0.4);
+
+  /* Editorial Shadows (Ambient Lavender Tint) */
+  --shadow-subtle: 0 2px 10px rgba(98, 70, 141, 0.05);
+  --shadow-card: 0 8px 28px rgba(98, 70, 141, 0.07);
+  --shadow-elevated: 0 18px 44px rgba(98, 70, 141, 0.12);
+  --shadow-modal: 0 24px 64px rgba(29, 27, 32, 0.22);
+
+  /* Typography */
+  --font-display: 'Playfair', Georgia, 'Times New Roman', serif;
+  --font-body: 'Alata', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale */
+  --text-display-lg: clamp(2rem, 3.2vw, 2.5rem);
+  --text-display-md: clamp(1.625rem, 2.4vw, 2rem);
+  --text-heading: 1.5rem;
+  --text-subheading: 1.25rem;
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Shape & Radii */
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 9999px;
+
+  /* Layout */
+  --container-max: 1240px;
+  --topbar-height: 72px;
+  --bottom-dock-height: 72px;
+
+  /* Motion */
+  --transition-fast: 120ms ease-out;
+  --transition-base: 200ms ease-out;
+
+  /* Official 12 Garment/Profile Color Swatches */
+  --swatch-black: #1d1b20;
+  --swatch-white: #ffffff;
+  --swatch-gray: #8b8691;
+  --swatch-beige: #d9cbb8;
+  --swatch-brown: #7a5230;
+  --swatch-blue: #3b6ea5;
+  --swatch-green: #3c7a57;
+  --swatch-red: #b83232;
+  --swatch-pink: #d97a9e;
+  --swatch-purple: #6f4e9c;
+  --swatch-yellow: #dfc047;
+  --swatch-orange: #d97236;
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inicio — ClawSET</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:opsz,wght@5..1200,500;5..1200,600;5..1200,700&family=Source+Code+Pro:wght@500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+  </head>
+  <body class="auth-checking">
+    <header id="app-header"></header>
+
+    <main class="app-main stack-lg">
+      <div id="dashboard-alert" class="alert alert-error" role="alert" hidden></div>
+
+      <!-- Banner si el cuestionario fue omitido -->
+      <div id="dashboard-skipped-banner" class="alert alert-info" hidden>
+        <span class="material-symbols-outlined" aria-hidden="true" style="color: var(--color-primary);">style</span>
+        <div class="row-between" style="flex: 1;">
+          <div class="stack-sm" style="gap: 0.15rem;">
+            <strong>Tu cuestionario de estilo sigue pendiente</strong>
+            <span class="text-sm text-muted">
+              Omitiste el cuestionario al iniciar. Complétalo cuando desees para guardar tus
+              preferencias de estilo declaradas.
+            </span>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="/pages/profile.html#cuestionario">
+            Completar cuestionario
+          </a>
+        </div>
+      </div>
+
+      <section class="page-header" style="margin-bottom: 0;">
+        <div class="page-header-copy">
+          <span class="eyebrow">
+            <span class="material-symbols-outlined" aria-hidden="true">home</span>
+            Panel principal
+          </span>
+          <h1 id="dashboard-greeting">Hola</h1>
+          <p class="text-muted">
+            Resumen real de tu perfil de estilo y las prendas registradas en tu armario digital.
+          </p>
+        </div>
+        <div class="page-header-actions">
+          <a class="btn btn-secondary" href="/pages/stylist.html">
+            <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+            Pedir outfit al estilista
+          </a>
+          <a class="btn btn-outline" href="/pages/wardrobe.html">
+            <span class="material-symbols-outlined" aria-hidden="true">checkroom</span>
+            Ver mi armario
+          </a>
+          <a class="btn btn-primary" href="/pages/garment-form.html">
+            <span class="material-symbols-outlined" aria-hidden="true">add_a_photo</span>
+            Agregar prenda
+          </a>
+        </div>
+      </section>
+
+      <!-- Métricas reales -->
+      <section class="bento-grid" aria-label="Resumen de estado">
+        <article class="metric-tile span-3">
+          <span class="metric-label">Prendas registradas</span>
+          <span id="metric-total-garments" class="metric-value">0</span>
+          <span class="text-xs text-subtle">Activas en tu armario</span>
+        </article>
+
+        <article class="metric-tile span-3">
+          <span class="metric-label">Disponibles ahora</span>
+          <span id="metric-available-garments" class="metric-value">0</span>
+          <span id="metric-unavailable-caption" class="text-xs text-subtle">0 no disponibles</span>
+        </article>
+
+        <article class="metric-tile span-3">
+          <span class="metric-label">Estilo principal</span>
+          <span id="metric-main-style" class="font-display" style="font-size: 1.45rem; font-weight: 600; color: var(--color-primary);">
+            Sin definir
+          </span>
+          <span id="metric-secondary-styles-caption" class="text-xs text-subtle">Sin estilos secundarios</span>
+        </article>
+
+        <article class="metric-tile span-3">
+          <span class="metric-label">Cuestionario de estilo</span>
+          <div>
+            <span id="metric-questionnaire-badge" class="badge badge-neutral">Pendiente</span>
+          </div>
+          <a class="text-xs" href="/pages/profile.html#cuestionario">Ver estado e historial</a>
+        </article>
+      </section>
+
+      <!-- Estado Dashboard Sin Prendas -->
+      <section id="dashboard-empty-wardrobe" class="card-lavender stack-lg" hidden>
+        <div class="row-between" style="align-items: center;">
+          <div class="stack-md" style="max-width: 60ch;">
+            <span class="badge badge-primary" style="width: fit-content;">Primer paso en tu armario</span>
+            <h2>Tu armario digital todavía no tiene prendas</h2>
+            <p class="text-muted">
+              Sube la fotografía de tu primera prenda para comenzar a clasificarla por categoría,
+              colores, estilos y temporadas. Todas tus imágenes se almacenan de forma privada.
+            </p>
+            <div class="row-wrap">
+              <a class="btn btn-primary btn-lg" href="/pages/garment-form.html">
+                <span class="material-symbols-outlined" aria-hidden="true">add_a_photo</span>
+                Subir mi primera prenda
+              </a>
+              <a class="btn btn-outline btn-lg" href="/pages/profile.html">
+                Revisar mi perfil de estilo
+              </a>
+              <a class="btn btn-ghost btn-lg" href="/pages/avatar.html">
+                <span class="material-symbols-outlined" aria-hidden="true">accessibility_new</span>
+                Mi Avatar (opcional)
+              </a>
+            </div>
+          </div>
+          <div class="empty-state-icon" style="width: 88px; height: 88px;">
+            <span class="material-symbols-outlined" style="font-size: 2.5rem;" aria-hidden="true">checkroom</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado Dashboard Principal (con prendas) -->
+      <section id="dashboard-populated" class="bento-grid" hidden>
+        <div class="card span-8 stack-md">
+          <div class="row-between">
+            <div class="stack-sm" style="gap: 0.2rem;">
+              <h3>Prendas recientes</h3>
+              <p class="text-sm text-muted">Últimas prendas incorporadas a tu armario.</p>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="/pages/wardrobe.html">
+              Explorar todo el armario
+            </a>
+          </div>
+          <div id="dashboard-recent-garments" class="garment-grid"></div>
+        </div>
+
+        <aside class="span-4 stack-md">
+          <div class="card-tonal stack-md">
+            <div class="row-between">
+              <h3>Tu identidad de estilo</h3>
+              <a class="text-sm" href="/pages/profile.html#estilo">Ver detalle</a>
+            </div>
+            <div id="dashboard-style-summary" class="stack-sm"></div>
+            <div class="row-wrap">
+              <a class="btn btn-outline btn-sm" href="/pages/profile.html#preferencias">
+                Editar preferencias
+              </a>
+              <a class="btn btn-ghost btn-sm" href="/pages/profile.html#cuestionario">
+                Cuestionario
+              </a>
+            </div>
+          </div>
+
+          <div class="card stack-sm">
+            <h3>Accesos rápidos</h3>
+            <a class="subcategory-row" href="/pages/stylist.html">
+              <span class="row-wrap" style="gap: 0.6rem;">
+                <span class="material-symbols-outlined" aria-hidden="true" style="color: var(--color-primary);">auto_awesome</span>
+                <span>Estilista inteligente</span>
+              </span>
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </a>
+            <a class="subcategory-row" href="/pages/outfits.html">
+              <span class="row-wrap" style="gap: 0.6rem;">
+                <span class="material-symbols-outlined" aria-hidden="true" style="color: var(--color-primary);">favorite</span>
+                <span id="dashboard-outfits-quick-label">Mis outfits e historial</span>
+              </span>
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </a>
+            <a class="subcategory-row" href="/pages/wardrobe.html">
+              <span class="row-wrap" style="gap: 0.6rem;">
+                <span class="material-symbols-outlined" aria-hidden="true" style="color: var(--color-primary);">checkroom</span>
+                <span>Gestionar mi armario</span>
+              </span>
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </a>
+            <a class="subcategory-row" href="/pages/garment-form.html">
+              <span class="row-wrap" style="gap: 0.6rem;">
+                <span class="material-symbols-outlined" aria-hidden="true" style="color: var(--color-primary);">add_a_photo</span>
+                <span>Registrar nueva prenda</span>
+              </span>
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </a>
+            <a class="subcategory-row" href="/pages/avatar.html">
+              <span class="row-wrap" style="gap: 0.6rem;">
+                <span class="material-symbols-outlined" aria-hidden="true" style="color: var(--color-primary);">accessibility_new</span>
+                <span>Mi Avatar y medidas</span>
+              </span>
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </a>
+            <a class="subcategory-row" href="/pages/profile.html">
+              <span class="row-wrap" style="gap: 0.6rem;">
+                <span class="material-symbols-outlined" aria-hidden="true" style="color: var(--color-primary);">person</span>
+                <span>Mi perfil y cuenta</span>
+              </span>
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <nav id="mobile-dock"></nav>
+
+    <script type="module" src="/assets/js/pages/dashboard.page.js"></script>
+  </body>
+</html>

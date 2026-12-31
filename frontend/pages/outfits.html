@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mis outfits — ClawSET</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:opsz,wght@5..1200,500;5..1200,600;5..1200,700&family=Source+Code+Pro:wght@500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+  </head>
+  <body class="auth-checking">
+    <header id="app-header"></header>
+
+    <main class="app-main stack-lg">
+      <div id="outfits-alert" class="alert alert-error" role="alert" hidden></div>
+
+      <section class="page-header" style="margin-bottom: 0;">
+        <div class="page-header-copy">
+          <span class="eyebrow">
+            <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+            Colección e historial versionado
+          </span>
+          <h1>Mis outfits</h1>
+          <p class="text-muted">
+            Consulta tus outfits favoritos y el historial completo de recomendaciones y versiones.
+            Quitar un favorito nunca elimina el outfit del historial.
+          </p>
+        </div>
+        <div class="page-header-actions">
+          <a class="btn btn-primary" href="/pages/stylist.html">
+            <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+            Pedir outfit al estilista
+          </a>
+        </div>
+      </section>
+
+      <!-- Pestañas Favoritos / Historial -->
+      <div class="row-between" style="flex-wrap: wrap; gap: var(--space-3);">
+        <div class="tabs-bar" role="tablist" aria-label="Vistas de Mis outfits">
+          <button
+            type="button"
+            class="tab-btn is-active"
+            role="tab"
+            aria-selected="true"
+            data-outfits-tab="favoritos"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+            <span>Favoritos</span>
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            data-outfits-tab="historial"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">history</span>
+            <span>Historial</span>
+          </button>
+        </div>
+
+        <span id="outfits-total-badge" class="badge badge-neutral font-mono">0 outfits</span>
+      </div>
+
+      <!-- Barra de filtros -->
+      <section class="card stack-md" style="padding: var(--space-4);">
+        <div class="row-between" style="flex-wrap: wrap; gap: var(--space-4); align-items: flex-end;">
+          <div class="field-group" style="min-width: 220px; flex: 1; max-width: 320px;">
+            <label class="field-label" for="filter-occasion">Filtrar por ocasión</label>
+            <select id="filter-occasion" class="field-select">
+              <option value="">Todas las ocasiones</option>
+            </select>
+          </div>
+
+          <label class="row-wrap" style="gap: 0.55rem; cursor: pointer; padding-bottom: 0.45rem;">
+            <input id="filter-all-versions" type="checkbox" />
+            <span class="text-sm">Mostrar todas las versiones (incluir históricas)</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Estado de carga -->
+      <section id="outfits-loading" class="card" style="padding: var(--space-6);" hidden>
+        <p class="text-sm text-muted" style="margin: 0;">Cargando tus outfits...</p>
+      </section>
+
+      <!-- Estado vacío: Mis Outfits (Favoritos) Vacío -->
+      <section id="outfits-empty-favorites" class="empty-state" hidden>
+        <div class="empty-state-icon">
+          <span class="material-symbols-outlined" style="font-size: 2rem;" aria-hidden="true">favorite_border</span>
+        </div>
+        <h2>Todavía no tienes outfits favoritos</h2>
+        <p class="text-muted">
+          Marca tus combinaciones preferidas desde el Estilista o desde tu Historial para tenerlas
+          siempre a la mano.
+        </p>
+        <div class="row-wrap" style="justify-content: center;">
+          <button id="btn-empty-go-history" type="button" class="btn btn-secondary">
+            Ver mi historial
+          </button>
+          <a class="btn btn-primary" href="/pages/stylist.html">Pedir outfit al estilista</a>
+        </div>
+      </section>
+
+      <!-- Estado vacío: Historial Vacío -->
+      <section id="outfits-empty-history" class="empty-state" hidden>
+        <div class="empty-state-icon">
+          <span class="material-symbols-outlined" style="font-size: 2rem;" aria-hidden="true">history</span>
+        </div>
+        <h2>Tu historial de outfits está vacío</h2>
+        <p class="text-muted">
+          Genera tu primera recomendación con el Estilista Inteligente para comenzar a construir
+          tu historial versionado.
+        </p>
+        <a class="btn btn-primary" href="/pages/stylist.html">Ir al Estilista Inteligente</a>
+      </section>
+
+      <!-- Estado vacío por filtros activos -->
+      <section id="outfits-empty-filtered" class="empty-state" hidden>
+        <div class="empty-state-icon">
+          <span class="material-symbols-outlined" style="font-size: 2rem;" aria-hidden="true">filter_alt_off</span>
+        </div>
+        <h2>No hay resultados para este filtro</h2>
+        <p class="text-muted">
+          Prueba seleccionando otra ocasión o mostrando todas las versiones disponibles.
+        </p>
+        <button id="btn-reset-outfits-filters" type="button" class="btn btn-outline">
+          Limpiar filtros
+        </button>
+      </section>
+
+      <!-- Grid de tarjetas -->
+      <section id="outfits-grid" class="bento-grid" hidden></section>
+
+      <!-- Paginación -->
+      <nav id="outfits-pagination" class="row-between" aria-label="Paginación de outfits" hidden>
+        <button id="btn-outfits-prev" type="button" class="btn btn-outline btn-sm">Anterior</button>
+        <span id="outfits-page-indicator" class="text-sm text-muted font-mono">Página 1 de 1</span>
+        <button id="btn-outfits-next" type="button" class="btn btn-outline btn-sm">Siguiente</button>
+      </nav>
+    </main>
+
+    <nav id="mobile-dock"></nav>
+
+    <script type="module" src="/assets/js/pages/outfits.page.js"></script>
+  </body>
+</html>

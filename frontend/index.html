@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClawSET — Tu armario digital y perfil de estilo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:opsz,wght@5..1200,500;5..1200,600;5..1200,700&family=Source+Code+Pro:wght@500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+  </head>
+  <body class="auth-checking">
+    <div class="public-shell">
+      <header class="public-topbar">
+        <a class="brand-link" href="/index.html">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>ClawSET</span>
+        </a>
+        <div class="row-wrap">
+          <a class="btn btn-ghost" href="/pages/login.html">Iniciar sesión</a>
+          <a class="btn btn-primary" href="/pages/register.html">Crear cuenta</a>
+        </div>
+      </header>
+
+      <main class="welcome-hero">
+        <section class="stack-lg">
+          <span class="eyebrow">
+            <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+            Estilismo personal y armario digital
+          </span>
+
+          <div class="stack-md">
+            <h1>Organiza tu armario y define tu estilo con claridad.</h1>
+            <p class="text-muted" style="font-size: var(--text-body-lg); max-width: 56ch;">
+              ClawSET reúne tu perfil de preferencias, tu cuestionario de estilo y tus prendas
+              en un espacio privado diseñado para decidir qué usar sin perder tiempo.
+            </p>
+          </div>
+
+          <div class="row-wrap">
+            <a class="btn btn-primary btn-lg" href="/pages/register.html">
+              <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+              Crear mi cuenta
+            </a>
+            <a class="btn btn-secondary btn-lg" href="/pages/login.html">
+              <span class="material-symbols-outlined" aria-hidden="true">login</span>
+              Ya tengo cuenta
+            </a>
+          </div>
+        </section>
+
+        <aside class="stack-md" aria-label="Capacidades disponibles en ClawSET">
+          <div class="card-lavender stack-md">
+            <div class="row-between">
+              <span class="badge badge-primary">Editorial Lavender</span>
+              <span class="text-xs text-muted">Espacio privado por usuaria</span>
+            </div>
+            <h2 style="font-size: 1.65rem;">Todo empieza por conocer tu estilo y tus prendas.</h2>
+            <div class="stack-sm">
+              <div class="card" style="padding: var(--space-4);">
+                <div class="row-wrap" style="align-items: flex-start; flex-wrap: nowrap;">
+                  <span class="badge badge-primary" style="padding: 0.5rem;">
+                    <span class="material-symbols-outlined" aria-hidden="true">style</span>
+                  </span>
+                  <div class="stack-sm" style="gap: 0.2rem;">
+                    <h3 style="font-size: 1.05rem;">Perfil y cuestionario de estilo</h3>
+                    <p class="text-sm text-muted">
+                      Define tu estilo principal, estilos secundarios, colores favoritos y
+                      preferencias de ajuste con historial completo de envíos.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card" style="padding: var(--space-4);">
+                <div class="row-wrap" style="align-items: flex-start; flex-wrap: nowrap;">
+                  <span class="badge badge-primary" style="padding: 0.5rem;">
+                    <span class="material-symbols-outlined" aria-hidden="true">checkroom</span>
+                  </span>
+                  <div class="stack-sm" style="gap: 0.2rem;">
+                    <h3 style="font-size: 1.05rem;">Armario digital privado</h3>
+                    <p class="text-sm text-muted">
+                      Sube fotografías de tus prendas en almacenamiento privado, organízalas en
+                      siete categorías oficiales y gestiona tus propias subcategorías.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card" style="padding: var(--space-4);">
+                <div class="row-wrap" style="align-items: flex-start; flex-wrap: nowrap;">
+                  <span class="badge badge-primary" style="padding: 0.5rem;">
+                    <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+                  </span>
+                  <div class="stack-sm" style="gap: 0.2rem;">
+                    <h3 style="font-size: 1.05rem;">Control total de tu cuenta</h3>
+                    <p class="text-sm text-muted">
+                      Sesiones seguras con cookies privadas y control completo sobre tu información
+                      personal y la disponibilidad de cada prenda.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/assets/js/pages/welcome.page.js"></script>
+  </body>
+</html>
