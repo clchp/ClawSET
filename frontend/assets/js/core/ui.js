@@ -97,10 +97,26 @@ export function renderAppShell({ activeNav, user }) {
     clear(headerMount);
     headerMount.className = 'app-topbar';
 
-    const brand = el('a', { className: 'brand-link', href: ROUTES.DASHBOARD }, [
-      el('span', { className: 'brand-mark', 'aria-hidden': 'true', text: 'C' }),
-      el('span', { text: 'ClawSET' }),
-    ]);
+    const brand = el(
+      'a',
+      {
+        className: 'brand-link',
+        href: ROUTES.DASHBOARD,
+        'aria-label': 'ClawSET — Ir al inicio',
+      },
+      [
+        el('img', {
+          className: 'brand-logo-symbol',
+          src: '/assets/img/brand/clawset-symbol.png',
+          alt: '',
+          width: '36',
+          height: '36',
+          decoding: 'async',
+          'aria-hidden': 'true',
+        }),
+        el('span', { className: 'brand-wordmark', text: 'ClawSET' }),
+      ]
+    );
 
     const nav = el(
       'nav',

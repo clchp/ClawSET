@@ -119,7 +119,7 @@ async function init() {
   function renderReadonlyDetails() {
     const isAvailable = garment.status === 'available';
 
-    document.title = `${garment.name} — ClawSET`;
+    document.title = 'ClawSET';
     imageEl.src = garment.imageUrl;
     imageEl.alt = `Fotografía de ${garment.name}`;
 

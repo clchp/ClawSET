@@ -152,7 +152,7 @@ async function init() {
       };
     });
 
-    document.title = `Editar ${outfit.name} — ClawSET`;
+    document.title = 'ClawSET';
     headingEl.textContent = `Editar: ${outfit.name}`;
     baseVersionBadge.textContent = `Base: Versión ${outfit.versionNumber}${
       outfit.isCurrentVersion ? ' (Vigente)' : ' (Histórica)'

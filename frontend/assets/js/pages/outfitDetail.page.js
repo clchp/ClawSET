@@ -354,7 +354,7 @@ async function init() {
     const elements = Array.isArray(outfit.elements) ? outfit.elements : [];
     elementsById = new Map(elements.map((e) => [String(e.id), e]));
 
-    document.title = `${outfit.name} — ClawSET`;
+    document.title = 'ClawSET';
 
     const versionBadge = document.getElementById('outfit-version-badge');
     versionBadge.textContent = outfit.isCurrentVersion
