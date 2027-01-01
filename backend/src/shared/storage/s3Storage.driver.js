@@ -114,6 +114,21 @@ async function bodyToBuffer(body) {
   return Buffer.concat(chunks);
 }
 
+function buildS3ClientConfig({ endpoint, region = 'auto', accessKeyId, secretAccessKey }) {
+  return {
+    region,
+    endpoint,
+    forcePathStyle: true,
+    // Requerido por Cloudflare R2 con @aws-sdk/client-s3 >= 3.729 para evitar cabeceras de checksum incompatibles
+    requestChecksumCalculation: 'WHEN_REQUIRED',
+    responseChecksumValidation: 'WHEN_REQUIRED',
+    credentials: {
+      accessKeyId,
+      secretAccessKey,
+    },
+  };
+}
+
 /**
  * Driver privado compatible con S3 / Cloudflare R2.
  *
@@ -153,15 +168,14 @@ function createS3StorageDriver(config = {}) {
 
   const s3Client =
     injectedClient ||
-    new S3Client({
-      region,
-      endpoint,
-      forcePathStyle: true,
-      credentials: {
+    new S3Client(
+      buildS3ClientConfig({
+        region,
+        endpoint,
         accessKeyId,
         secretAccessKey,
-      },
-    });
+      })
+    );
 
   function resolveObjectKey(storageKey) {
     if (typeof storageKey !== 'string' || !SAFE_STORAGE_KEY_REGEX.test(storageKey)) {
@@ -279,5 +293,6 @@ function createS3StorageDriver(config = {}) {
 
 module.exports = {
   createS3StorageDriver,
+  buildS3ClientConfig,
   inferContentTypeFromStorageKey,
 };

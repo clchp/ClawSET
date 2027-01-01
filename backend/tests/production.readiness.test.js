@@ -9,6 +9,7 @@ const { Readable } = require('node:stream');
 const sharp = require('sharp');
 const ConnectionParameters = require('pg/lib/connection-parameters');
 const {
+  S3Client,
   PutObjectCommand,
   GetObjectCommand,
   DeleteObjectCommand,
@@ -23,7 +24,15 @@ const {
   buildDatabasePoolConfig,
   closeDatabasePool,
 } = require('../src/config/database');
-const { createS3StorageDriver } = require('../src/shared/storage/s3Storage.driver');
+const {
+  createS3StorageDriver,
+  buildS3ClientConfig,
+} = require('../src/shared/storage/s3Storage.driver');
+const {
+  DB_CONNECT_MAX_ATTEMPTS,
+  DB_CONNECT_RETRY_DELAY_MS,
+  connectDatabaseWithRetry,
+} = require('../src/server');
 const { createStorageService } = require('../src/shared/storage/storage.service');
 const {
   createExpiredUploadsCleanupScheduler,
@@ -248,13 +257,13 @@ describe('Etapa 13.2 — Preparación técnica para producción (R2/S3, TLS Neon
     }
 
     // Localhost con DATABASE_SSL=require activa TLS verificado efectivo en ConnectionParameters
-    const cpLocalRequire = new ConnectionParameters(
-      buildDatabasePoolConfig({
-        databaseUrl: 'postgresql://postgres:local@localhost:5432/clawset_local',
-        databaseSsl: 'require',
-        isProduction: false,
-      })
-    );
+    const localRequirePoolCfg = buildDatabasePoolConfig({
+      databaseUrl: 'postgresql://postgres:local@localhost:5432/clawset_local',
+      databaseSsl: 'require',
+      isProduction: false,
+    });
+    assert.equal(localRequirePoolCfg.connectionTimeoutMillis, 15000);
+    const cpLocalRequire = new ConnectionParameters(localRequirePoolCfg);
     assert.deepEqual(cpLocalRequire.ssl, { rejectUnauthorized: true });
 
     // Todos los parámetros débiles o contradictorios deben rechazarse tanto en loadEnv() como en buildDatabasePoolConfig()
@@ -678,6 +687,106 @@ describe('Etapa 13.2 — Preparación técnica para producción (R2/S3, TLS Neon
         await new Promise((resolve) => abortServer.close(resolve));
       }
     }
+  });
+
+  it('P1 Cloudflare R2: S3Client configura requestChecksumCalculation y responseChecksumValidation en WHEN_REQUIRED', async () => {
+    const clientCfg = buildS3ClientConfig({
+      endpoint: 'https://demoaccount123.r2.cloudflarestorage.com',
+      region: 'auto',
+      accessKeyId: 'r2_demo_access_key_id_0001',
+      secretAccessKey: 'r2_demo_secret_access_key_0001_synthetic',
+    });
+
+    assert.equal(clientCfg.requestChecksumCalculation, 'WHEN_REQUIRED');
+    assert.equal(clientCfg.responseChecksumValidation, 'WHEN_REQUIRED');
+    assert.equal(clientCfg.forcePathStyle, true);
+    assert.equal(clientCfg.region, 'auto');
+
+    // Verificar sobre una instancia real de S3Client (sin realizar llamadas de red)
+    const realClient = new S3Client(clientCfg);
+    try {
+      const resolvedRequestChecksum =
+        typeof realClient.config.requestChecksumCalculation === 'function'
+          ? await realClient.config.requestChecksumCalculation()
+          : realClient.config.requestChecksumCalculation;
+      const resolvedResponseChecksum =
+        typeof realClient.config.responseChecksumValidation === 'function'
+          ? await realClient.config.responseChecksumValidation()
+          : realClient.config.responseChecksumValidation;
+
+      assert.equal(resolvedRequestChecksum, 'WHEN_REQUIRED');
+      assert.equal(resolvedResponseChecksum, 'WHEN_REQUIRED');
+    } finally {
+      realClient.destroy();
+    }
+  });
+
+  it('P3 Neon: reintento inicial de conexión está acotado a 3 intentos con 2000 ms y respeta apagado seguro', async () => {
+    assert.equal(DB_CONNECT_MAX_ATTEMPTS, 3);
+    assert.equal(DB_CONNECT_RETRY_DELAY_MS, 2000);
+
+    const silentLogger = { warn() {} };
+
+    // Caso 1: falla 2 veces (cold start Neon) y conecta en el 3.er intento
+    let attemptsOk = 0;
+    const delaysOk = [];
+    const attemptUsed = await connectDatabaseWithRetry({
+      checkFn: async () => {
+        attemptsOk += 1;
+        if (attemptsOk < 3) {
+          throw new Error('cold_start_timeout');
+        }
+        return true;
+      },
+      waitFn: async (ms) => {
+        delaysOk.push(ms);
+      },
+      logger: silentLogger,
+    });
+    assert.equal(attemptUsed, 3);
+    assert.equal(attemptsOk, 3);
+    assert.deepEqual(delaysOk, [2000, 2000]);
+
+    // Caso 2: falla siempre -> se detiene exactamente en 3 intentos (sin bucle infinito)
+    let attemptsFail = 0;
+    const delaysFail = [];
+    await assert.rejects(
+      () =>
+        connectDatabaseWithRetry({
+          checkFn: async () => {
+            attemptsFail += 1;
+            throw new Error('db_unreachable');
+          },
+          waitFn: async (ms) => {
+            delaysFail.push(ms);
+          },
+          logger: silentLogger,
+        }),
+      /db_unreachable/
+    );
+    assert.equal(attemptsFail, 3);
+    assert.deepEqual(delaysFail, [2000, 2000]);
+
+    // Caso 3: si inicia apagado seguro tras el primer fallo, aborta sin reintentar más
+    let abortFlag = false;
+    let attemptsAbort = 0;
+    await assert.rejects(
+      () =>
+        connectDatabaseWithRetry({
+          checkFn: async () => {
+            attemptsAbort += 1;
+            abortFlag = true;
+            throw new Error('interrupted_by_shutdown');
+          },
+          shouldAbort: () => abortFlag,
+          waitFn: async () => {
+            throw new Error('No debe esperar si ya está en apagado');
+          },
+          logger: silentLogger,
+        }),
+      /interrupted_by_shutdown/
+    );
+    assert.equal(attemptsAbort, 1);
   });
 
   it('verifica estructura de Dockerfile, .dockerignore y backend/package.json para producción', () => {

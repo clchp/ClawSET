@@ -9,10 +9,63 @@ const {
 const app = require('./app');
 
 const BIND_HOST = '0.0.0.0';
+const DB_CONNECT_MAX_ATTEMPTS = 3;
+const DB_CONNECT_RETRY_DELAY_MS = 2000;
 
 let server = null;
 let cleanupScheduler = null;
 let isShuttingDown = false;
+
+function waitMs(ms) {
+  return new Promise((resolve) => {
+    const timer = setTimeout(resolve, ms);
+    if (typeof timer.unref === 'function') {
+      timer.unref();
+    }
+  });
+}
+
+/**
+ * Comprueba la conexión inicial con PostgreSQL usando reintentos acotados
+ * (p. ej. para tolerar cold starts de Neon Free sin reintentos infinitos).
+ */
+async function connectDatabaseWithRetry(options = {}) {
+  const checkFn = options.checkFn || checkDatabaseConnection;
+  const maxAttempts = Number.isInteger(options.maxAttempts) && options.maxAttempts >= 1
+    ? options.maxAttempts
+    : DB_CONNECT_MAX_ATTEMPTS;
+  const delayMs = Number.isFinite(options.delayMs) && options.delayMs >= 0
+    ? options.delayMs
+    : DB_CONNECT_RETRY_DELAY_MS;
+  const shouldAbort = options.shouldAbort || (() => isShuttingDown);
+  const waitFn = options.waitFn || waitMs;
+  const logger = options.logger || console;
+
+  let lastError = null;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    if (shouldAbort()) {
+      throw lastError || new Error('Inicio cancelado por apagado del servidor.');
+    }
+
+    try {
+      await checkFn();
+      return attempt;
+    } catch (err) {
+      lastError = err;
+      const reason = (err && (err.code || err.message)) || 'Error desconocido';
+
+      if (attempt < maxAttempts && !shouldAbort()) {
+        logger.warn(
+          `[Server] Intento ${attempt}/${maxAttempts} de conexión a PostgreSQL fallido (${reason}). Reintentando en ${delayMs} ms...`
+        );
+        await waitFn(delayMs);
+      }
+    }
+  }
+
+  throw lastError;
+}
 
 function stopBackgroundResources() {
   if (cleanupScheduler) {
@@ -62,8 +115,19 @@ async function shutdown(signal) {
 
 async function startServer() {
   try {
-    await checkDatabaseConnection();
-    console.log('[Server] Conexión a PostgreSQL verificada correctamente.');
+    const attemptUsed = await connectDatabaseWithRetry({
+      checkFn: checkDatabaseConnection,
+      maxAttempts: DB_CONNECT_MAX_ATTEMPTS,
+      delayMs: DB_CONNECT_RETRY_DELAY_MS,
+      shouldAbort: () => isShuttingDown,
+    });
+    console.log(
+      `[Server] Conexión a PostgreSQL verificada correctamente (intento ${attemptUsed}/${DB_CONNECT_MAX_ATTEMPTS}).`
+    );
+
+    if (isShuttingDown) {
+      return;
+    }
 
     if (env.tempUploadCleanupIntervalMinutes > 0) {
       const storageService = createStorageService({ envConfig: env });
@@ -114,7 +178,14 @@ async function startServer() {
   }
 }
 
-process.on('SIGINT', () => shutdown('SIGINT'));
-process.on('SIGTERM', () => shutdown('SIGTERM'));
+if (require.main === module) {
+  process.on('SIGINT', () => shutdown('SIGINT'));
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  startServer();
+}
 
-startServer();
+module.exports = {
+  DB_CONNECT_MAX_ATTEMPTS,
+  DB_CONNECT_RETRY_DELAY_MS,
+  connectDatabaseWithRetry,
+};
